@@ -1,0 +1,39 @@
+# ==================== Docker Compose para Pasos de Danza ====================
+version: '3.8'
+
+services:
+
+  # Servicio Backend (Node.js + Express + SQLite)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile
+    # Usar la misma imagen para build y run (simplificado)
+    # En producción, se buildaría separately
+    volumes:
+      - ./backend:/app/backend  # Sincronizar código fuente para desarrollo
+      - ./logs:/app/logs        # Persistir logs
+    environment:
+      - NODE_ENV=development
+      - DATABASE_PATH=/app/backend/sqlite.db
+    ports:
+      - "3000:3000"  # API REST
+      - "80:80"      # Servir Angular estático (opcional en dev)
+    restart: unless-stopped
+
+  # Servicio Nginx para servir Angular en producción (opcional)
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./frontend/angular/dist:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# Notas de despliegue:
+# 1. Para desarrollo: `docker-compose up --build`
+# 2. Para producción: `docker-compose -f docker-compose.prod.yml up --build`
+# 3. La base de datos SQLite persiste en ./backend/sqlite.db
+# 4. Los logs persisten en ./logs/

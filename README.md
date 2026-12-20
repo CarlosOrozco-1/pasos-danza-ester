@@ -1,200 +1,225 @@
-# 🎭 Proyecto: Pasos de Danza
+# 🎭 Proyecto: Pasos de Danza - Reestructurado
 
 ## Descripción
 
-Aplicación web interactiva para gestionar un listado de pasos de danza. **v2.0.0** incluye:
+Aplicación web moderna para gestionar un listado de pasos de danza, reestructurada con una arquitectura **Angular + Node.js + SQLite + Docker**. Migración desde Firebase a despliegue propio en Oracle Cloud Free Tier / Ubuntu.
 
-- 🔐 **Sistema de autenticación** para administradores
-- 👨‍💼 **Módulo admin** para crear, editar y eliminar pasos
-- 👥 **Módulo público** para visualizar pasos y videos
-- 🎥 **Lightbox responsive** para visualizar videos
-- ☁️ **Firebase Firestore** para sincronización en tiempo real
-- 💾 **Almacenamiento en la nube** (datos persisten en Firebase)
+### Stack Tecnológico Actual
 
-## Características
+```text
+Frontend:     Angular 17+ (SPA con TypeScript)
+Backend:      Node.js + Express (API REST)
+Database:     SQLite (file-based, persiste en disco)
+Despliegue:   Docker + Docker Compose (un solo comando)
+```
 
-✨ **Funcionalidades principales:**
+## Arquitectura
+
+El proyecto ha sido reestructurado en 4 carpetas principales:
+
+```
+/proyecto/
+├── backend/    # Servidor Node.js + Express + API REST + SQLite
+├── frontend/   # Aplicación Angular 17
+├── docker/     # Configuración de contenedores
+└── docs/       # Documentación organizada
+```
+
+## Características Principales
 
 ### Para Todos (Público)
-- 📋 Listado de pasos de danza en cards responsivos
+- 📋 Listado de pasos de danza en cards responsivas
 - 🎬 Visualización de videos embebidos de YouTube en lightbox
-- 🎨 Diseño moderno con gradientes y animaciones suaves
+- 🎨 Diseño moderno con animaciones suaves
 - 📱 Interfaz responsive para dispositivos móviles
+- ✅ Acceso sin login necesario (solo lectura)
 
 ### Para Administradores
-- ➕ **Agregar** nuevos pasos mediante modal
-- ✏️ **Editar** pasos existentes
-- 🗑️ **Eliminar** pasos con confirmación
-- 🔐 **Autenticación segura** con inicio/cierre de sesión
-- ☁️ **Sincronización en tiempo real** con Firebase
+- ➕ **Agregar** nuevos pasos mediante modal (protegido)
+- ✏️ **Editar** pasos existentes (protegido)
+- 🗑️ **Eliminar** pasos con confirmación (protegido)
+- 🔐 **Autenticación segura** con login admin
+- 📊 Panel de control administrativo
 
-## Acceso
+## Despliegue con Docker
 
-### 👥 Usuario Público (Sin Login)
-- Solo ver pasos y videos
-- No puede agregar/editar/eliminar
+### Prerrequisitos
+- Docker y Docker Compose instalados
 
-### 👨‍💼 Usuario Admin
-**Credenciales:**
-- Usuario: `admin`
-- Contraseña: `pasos2026`
+### Despliegue Rápido
 
-**Acceso a:**
-- Crear, editar y eliminar pasos
-- Panel de administración
-- Indicador de sesión activa
+```bash
+# Clonar o acceder al proyecto
+cd /ruta/al/proyecto
 
-## Cómo Usar
+# Levantar todos los servicios (backend + frontend + nginx)
+docker-compose up --build
 
-### 1. **Acceder como Público**
-   - Abre `index.html` en tu navegador
-   - Verás la lista de pasos disponibles
-   - Click en cualquier paso para ver el video
-
-### 2. **Acceder como Admin**
-   - Abre `login.html`
-   - Ingresa credenciales: `admin` / `pasos2026`
-   - Serás redirigido a `index.html` en modo admin
-   - Ahora verás botones de ➕ **Agregar**, ✏️ **Editar**, 🗑️ **Eliminar**
-
-### 3. **Agregar un Paso (Admin)**
-   - Haz clic en "+ Agregar Paso"
-   - Completa el formulario con:
-     - **Nombre del paso**: Ej: "Basic Step", "Talón-Punta"
-     - **Código embed**: Obtén de YouTube:
-       1. Abre un video de YouTube
-       2. Click en "Compartir" → "Insertar"
-       3. Copia el código `<iframe>...</iframe>`
-   - Click en "Guardar"
-
-### 4. **Editar un Paso (Admin)**
-   - Haz click en ✏️ al lado del paso
-   - Modifica los datos
-   - Click en "Guardar"
-
-### 5. **Eliminar un Paso (Admin)**
-   - Haz click en 🗑️ al lado del paso
-   - Confirma la eliminación
-
-### 6. **Cerrar Sesión (Admin)**
-   - Haz click en "Cerrar Sesión" en el header
-   - Serás desloqueado y volverá a vista pública
-
-## Justificación de Arquitectura
-
-### Stack Tecnológico
-```
-Frontend:     HTML5 + CSS3 + JavaScript Vanilla
-Backend:      Firebase Firestore
-Database:     Firestore (NoSQL)
-Auth:         Sistema propio (MVP) / Firebase Auth (futuro)
+# La aplicación estará disponible en:
+# - Frontend: http://localhost:8080
+# - API Backend: http://localhost:3000/api/v1
+# - Health check: http://localhost:3000/health
 ```
 
-**¿Por qué esta estructura?**
-- **Escalable**: Firebase maneja crecimiento automático
-- **Tiempo real**: Firestore sync sin consultas manuales
-- **Gratuito**: Firebase tiene plan free generoso
-- **Seguro**: Datos en la nube con backup automático
-- **Portable**: Funciona en cualquier navegador
+### Puertos Asignados
+- **8080**: Servidor Nginx sirviendo la aplicación Angular
+- **3000**: API REST Node.js/Express
 
-## Estructura del Código
-
-### Archivos Principales
-
-#### `index.html`
-- Página principal con lista de pasos
-- Modal para crear/editar
-- Lightbox para videos
-- Botones dinámicos (solo admin)
-
-#### `auth.js`
-- Sistema de autenticación
-- Gestión de sesión
-- Control de permisos
-- Mostrar/ocultar botones
-
-#### `login.html`
-- Página de login para admin
-- Formulario con validación
-- Redirección automática
-
-#### `app.js`
-**Funciones principales:**
-- `initRenderPasos()` - Sincroniza con Firestore
-- `renderPasos()` - Renderiza cards de pasos
-- `openLightbox(pasoId)` - Abre video en overlay
-- `openModal()` / `openEditModal()` - Control de formulario
-- `deletePaso(pasoId)` - Elimina paso con confirmación
-- Validación de permisos en cada función CRUD
-
-#### `styles.css`
-- Gradientes modernos (rojo-rosa)
-- Grid responsive
-- Lightbox con animaciones
-- Modal styling
-- Header flexible
-
-## Estructura de Datos (Firestore)
-
-```json
-// Collection: pasos-danza
-{
-  "id": "doc-id-12345",
-  "nombre": "Basic Step",
-  "embedCode": "<iframe ...></iframe>",
-  "fecha": "2026-04-17T10:30:00Z",
-  "fechaActualizacion": "2026-04-17T12:00:00Z"
-}
+### Detener los servicios
+```bash
+docker-compose down
 ```
 
-## Documentación Completa
+### Ver logs
+```bash
+docker-compose logs -f
+```
 
-📖 **Consulta estos archivos para más información:**
+## Flujo de Trabajo
 
-- **[CHANGELOG.md](CHANGELOG.md)** - Historial de versiones
-- **[docs/AUTH.md](docs/AUTH.md)** - Sistema de autenticación
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Arquitectura de módulos
-- **[docs/GIT_BRANCHES.md](docs/GIT_BRANCHES.md)** - Estrategia Git
-- **[docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md)** - Firebase config
-- **[AGENTS.md](AGENTS.md)** - Guía de desarrollo
+### Usuario Público
+1. Accede a `http://localhost:8080`
+2. Ve la lista de pasos de danza
+3. Click en un paso → se abre lightbox con video
+4. No puede modificar datos
 
-## Mejoras Futuras
+### Usuario Admin
+1. Accede a `http://localhost:8080/login`
+2. Ingresa credenciales: `admin` / `pasos2026`
+3. Accede al panel admin con botones de CRUD
+4. Agregar/Editar/Eliminar pasos
+5. Cerrar sesión para regresar a vista pública
 
-### Phase 1: Seguridad
-- [ ] Migrar a localStorage (persistencia)
-- [ ] Validación más fuerte de contraseñas
-- [ ] Recuperación de contraseña
+## Endpoints API REST
 
-### Phase 2: Backend
-- [ ] Servidor Node.js + Express
-- [ ] Validación de permisos en servidor
-- [ ] Hashing de contraseñas (bcrypt)
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| GET | `/api/v1/pasos` | Listar todos los pasos | Pública |
+| GET | `/api/v1/pasos/:id` | Obtener paso por ID | Pública |
+| POST | `/api/v1/pasos` | Crear nuevo paso | Admin (body) |
+| PUT | `/api/v1/pasos/:id` | Actualizar paso | Admin (body) |
+| DELETE | `/api/v1/pasos/:id` | Eliminar paso | Admin (body) |
+| POST | `/api/v1/auth/login` | Iniciar sesión admin | Pública |
+| POST | `/api/v1/auth/logout` | Cerrar sesión | Requiere sesión |
 
-### Phase 3: Firebase Auth
-- [ ] Firebase Authentication
-- [ ] Creación de cuentas admin
-- [ ] MFA (dos factores)
+## Estructura de Carpetas
 
-### Phase 4: Auditoría
-- [ ] Logs de cambios
-- [ ] Historial de ediciones
-- [ ] Notificaciones de cambios
+```
+/proyecto/
+├── backend/              # Node.js + Express + SQLite
+│   ├── server.js         # API CRUD completa (7 endpoints)
+│   ├── package.json      # Dependencias (express, better-sqlite3, etc.)
+│   ├── .env             # Configuración (PORT, DATABASE, ADMIN creds)
+│   └── sqlite.db         # Base de datos (creada automáticamente)
+│
+├── frontend/             # Aplicación Angular
+│   └── angular/
+│       ├── src/app/      # Componentes y servicios Angular
+│       │   ├── core/     # Servicios + AuthGuard
+│       │   ├── pages/    # Páginas (list, form, lightbox, login)
+│       │   ├── shared/   # Material UI module
+│       │   ├── models/   # Interfaces TypeScript
+│       │   └── services/ # HTTP services
+│       ├── angular.json  # Configuración Angular CLI
+│       └── package.json  # Dependencias Angular
+│
+├── docker/               # Despliegue Docker
+│   ├── Dockerfile        # Multi-stage build (Angular + Node)
+│   └── docker-compose.yml # Orquestación de servicios
+│
+├── docs/                 # Documentación organizada
+│   ├── database/         # Diagramas ER y schema SQL
+│   │   ├── diagrama-er.md
+│   │   └── schema-sqlite.sql
+│   ├── diagrams/         # Diagramas de caso de uso
+│   │   └── caso-uso.md
+│   └── api/              # Documentación de endpoints
+│       └── endpoints.md
+│
+└── README.md            # Esta documentación
+```
 
-## Contribuciones
+## Seguridad Implementada
 
-Para modificar o ampliar el proyecto:
-1. Consulta **[AGENTS.md](AGENTS.md)** para instrucciones
-2. Crea rama en `desa` (ver [docs/GIT_BRANCHES.md](docs/GIT_BRANCHES.md))
-3. Realiza cambios
-4. Merge a `pro` para producción
+- ✅ Validación de credenciales admin en body de petición HTTP
+- ✅ AuthGuard protege rutas en aplicación Angular
+- ✅ Helmet headers de seguridad HTTP en backend
+- ✅ CORS configurado para comunicaciones frontend-backend
+- ✅ Morgan logging para auditoría de requests
+- ✅ Manejo centralizado de errores
+- ✅ SQLite database file persiste en `backend/sqlite.db`
+- ✅ Variables de entorno en `.env` (no commitear a git)
+
+## Variables de Entorno (`backend/.env`)
+
+```env
+# Puerto del servidor
+PORT=3000
+
+# Ruta de la base de datos SQLite
+DATABASE_PATH=./sqlite.db
+
+# Credenciales de administrador
+ADMIN_USER=admin
+ADMIN_PASS=pasos2026
+
+# Entorno (development | production)
+NODE_ENV=development
+```
+
+## Migración de Datos
+
+La base de datos SQLite se crea automáticamente al iniciar el servidor con la tabla `pasos`:
+
+```sql
+CREATE TABLE IF NOT EXISTS pasos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL,
+  embedCode TEXT NOT NULL,
+  fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+  fechaActualizacion DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Los datos persisten en el archivo `backend/sqlite.db` y sobreviven entre reinicios del contenedor Docker.
+
+## Comandos Útiles
+
+```bash
+# Iniciar proyecto (desarrollo y producción)
+docker-compose up --build
+
+# Detener proyecto
+docker-compose down
+
+# Ver logs en tiempo real
+docker-compose logs -f
+
+# Reiniciar solo el backend
+docker-compose restart backend
+
+# Acceder a la shell del backend
+docker-compose exec backend sh
+
+# Acceder a la shell del frontend
+docker-compose exec frontend sh
+```
+
+## Documentación Disponible
+
+- **AGENTS.md** - Guía de desarrollo y estándares de código
+- **CHANGELOG.md** - Historial de versiones y cambios
+- **docs/** - Documentación detallada (database, diagrams, api)
+- **PHASES_SUMMARY.md** - Resumen de fases de reestructuración
+
+## Próximos Pasos
+
+1. Probar el despliegue con `docker-compose up --build`
+2. Validar el flujo CRUD completo
+3. Personalizar credenciales admin en `.env`
+4. Implementar HTTPS para producción
+5. Agregar más módulos en Angular según necesidad
 
 ## Licencia
 
-Libre para uso y modificación
-
----
-
-**Versión Actual:** v2.0.0 (2026-04-17)
-**Última Actualización:** Admin & Authentication System
-
-
+Libre para uso y modificación. Basado en el proyecto "Pasos de Danza" original.

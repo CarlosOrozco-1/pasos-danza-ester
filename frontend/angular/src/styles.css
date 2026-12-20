@@ -1,0 +1,52 @@
+/* You can add global styles here */
+/* CSS reset básico y variables */
+
+/* Importar fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600&display=swap');
+
+/* Variables CSS */
+:root {
+  --primary-color: #D4845C;
+  --primary-light: #E8956E;
+  --secondary-color: #5D4037;
+  --background: #FFFACD;
+  --text-color: #3D3D3D;
+  --border-color: rgba(212, 132, 92, 0.15);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Ocultar skip-links */
+.skip-links {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-links a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #fff;
+  padding: 8px;
+  z-index: 9999;
+  color: #000;
+}
+
+/* Focus states */
+a:focus, button:focus, input:focus, textarea:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

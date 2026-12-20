@@ -1,0 +1,23 @@
+.form-card {
+  max-width: 500px;
+  padding: 24px;
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.mat-toolbar {
+  background: linear-gradient(135deg, #D4845C, #E8956E);
+  color: white;
+}
+
+.mat-title {
+  color: white;
+}

@@ -1,0 +1,30 @@
+<!-- Toolbar con título -->
+<mat-toolbar>
+  <mat-title>{{ titulo }}</mat-title>
+  <button mat-icon-button (click)="onCancel()" *ngIf="isAdmin">
+    <mat-icon>close</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-card class="form-card">
+  <mat-card-content>
+    <!-- Campo Nombre -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre del paso <span *ngIf="!isAdmin" style="color: red;">(Solo admin)</span></mat-label>
+      <input matInput type="text" [(ngModel)]="pasoData.nombre" required>
+      <mat-error *ngIf="!isAdmin">Acceso no autorizado</mat-error>
+    </mat-form-field>
+
+    <div *ngIf="!isAdmin" style="margin-top: 20px; color: red; font-size: 0.9rem;">
+      Solo usuarios administradores pueden agregar/editar pasos
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+    <button mat-button color="primary" [disabled]="isLoading || !validarFormulario()">
+      <mat-spinner *ngIf="isLoading" diameter="18"></mat-spinner>
+      <span *ngIf="!isLoading">Guardar</span>
+    </button>
+  </mat-card-actions>
+</mat-card>

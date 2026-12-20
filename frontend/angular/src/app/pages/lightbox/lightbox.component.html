@@ -1,0 +1,28 @@
+<!-- Overlay -->
+<div class="lightbox-overlay" (click)="cerrarLightbox()"></div>
+
+<!-- Lightbox Content -->
+<div class="lightbox-content">
+  <button mat-icon-button class="lightbox-close" aria-label="Cerrar" (click)="cerrarLightbox()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <!-- Video IFRAME -->
+  <div class="video-container">
+    <iframe 
+      *ngIf="videoId" 
+      [src]="'https://www.youtube.com/embed/' + videoId + '?autoplay=1&loop=1&playlist=' + videoId"
+      title="{{ paso?.nombre }}"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="lightbox-info">
+    <h3>{{ paso?.nombre }}</h3>
+    <p class="lightbox-description">
+      <!-- Descripción o metadatos aquí -->
+    </p>
+  </div>
+</div>

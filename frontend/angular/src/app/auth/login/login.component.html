@@ -1,0 +1,33 @@
+<div class="login-container">
+  <mat-toolbar color="primary">
+    <span>Acceso de Administrador</span>
+  </mat-toolbar>
+
+  <mat-card class="login-card">
+    <mat-card-content>
+      <form (ngSubmit)="onLogin()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Usuario</mat-label>
+          <input matInput type="text" [(ngModel)]="usuario" name="usuario" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" [(ngModel)]="contrasena" name="contrasena" required>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="error">
+          {{ errorMessage }}
+        </div>
+
+        <div mat-dialog-actions align="end">
+          <button mat-button type="button" (click)="onCancel()">Cancelar</button>
+          <button mat-raised-button color="primary" [disabled]="isLoading" type="submit">
+            <mat-spinner *ngIf="isLoading" diameter="18"></mat-spinner>
+            <span *ngIf="!isLoading">Iniciar Sesión</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,514 +1,610 @@
 # 🛠️ AGENTS.md - Guía de Desarrollo
 
-Instrucciones para trabajar con los archivos del proyecto Pasos de Danza.
+Instrucciones para trabajar con los archivos reestructurados de Pasos de Danza (Angular + Node.js + SQLite + Docker).
 
 ---
 
-## 📄 HTML (index.html)
+## 📁 Estructura del Proyecto
+
+El proyecto se encuentra en 4 carpetas principales:
+
+```
+/proyecto/
+├── backend/      # Servidor Node.js + Express + API REST
+├── frontend/     # Aplicación Angular 17
+├── docker/       # Configuración de contenedores Docker
+└── docs/         # Documentación organizada
+```
+
+### Reglas de Oro de la Estructura
+
+- ✅ **Nunca modificar archivos** en `backend/` sin probar la API correspondiente
+- ✅ **Nunca agregar rutas** nuevas en Angular sin registrar en `app.module.ts` y `app.routes`
+- ✅ **Siempre** usar los endpoints `/api/v1/pasos` y `/api/v1/auth/*` en lugar de acceder a la base de datos directamente
+- ✅ **Consultar** `docs/api/endpoints.md` antes de crear nuevos endpoints
+- ✅ **Probar** con `docker-compose up --build` después de cualquier cambio significativo
+
+---
+
+## 💻 JavaScript / TypeScript (Angular)
 
 ### Responsabilidades
-- Estructura semántica del documento
-- Contenedores principales
-- Elementos de formulario
-- Enlaces a CSS y JS
+
+- Manipulación del DOM a través de componentes Angular
+- Gestión de estado con servicios inyectables
+- Manejo de eventos mediante RxJS y observables
+- Lógica de la aplicación separada de la UI
 
 ### Guía para Modificaciones
 
 #### ✅ DO - Lo que deberías hacer
 
-1. **Agregar nuevos elementos HTML**
-   ```html
-   <!-- Bien: estructura clara y semántica -->
-   <section id="filtros" class="filtros">
-     <input type="search" placeholder="Buscar paso...">
-   </section>
+1. **Componentes con responsabilidad única**
+   ```typescript
+   // ✅ Bien: cada componente hace una cosa
+   import { Component } from '@angular/core';
+   import { PasosService } from '../services/pasos.service';
+   
+   @Component({ selector: 'app-paso-list', templateUrl: 'paso-list.component.html' })
+   export class PasoListComponent {
+     pasos: Paso[] = [];
+   
+     constructor(private pasosService: PasosService) {}
+   
+     cargarPasos(): void {
+       this.pasosService.getPasos().subscribe(pasos => this.pasos = pasos);
+     }
+   }
+   ```
+   
+   ```typescript
+   // ❌ Mal: componente hace muchas cosas
+   @Component({ selector: 'app-paso-list', template: `<div>...</div>` })
+   export class PasoListComponent {
+     constructor() {
+       // lógica compleja aquí
+     }
+   }
    ```
 
-2. **Mantener estructura organizada**
-   - Usar `id` para elementos únicos que JS va a manipular
-   - Usar `class` para estilos repetibles
-   - Agrupar elementos relacionados en `div` o `section`
+2. **Servicios para lógica compartida**
+   ```typescript
+   // ✅ Bien: servicios inyectables
+   import { Injectable } from '@angular/core';
+   import { HttpClient } from '@angular/common/http';
+   
+   @Injectable({ providedIn: 'root' })
+   export class PasosService {
+     private apiUrl = 'http://localhost:3000/api/v1/pasos';
+   
+     constructor(private http: HttpClient) {}
+   
+     getPasos(): Observable<Paso[]> {
+       return this.http.get<Paso[]>(this.apiUrl);
+     }
+   
+     crearPaso(paso: { nombre: string; embedCode: string }): Observable<Paso> {
+       return this.http.post<Paso>(this.apiUrl, paso);
+     }
+   }
+   ```
 
-3. **Comentarios en HTML**
+3. **Usar event delegation en templates**
    ```html
-   <!-- Modal para agregar nuevo paso -->
-   <div id="modal" class="modal hidden">
-     ...
+   <!-- ✅ Bien: event binding en el container -->
+   <div class="pasos-grid" (click)="onPasoClick($event)">
+     <div class="paso-card" *ngFor="let paso of pasos">
+       <h3>{{ paso.nombre }}</h3>
+     </div>
    </div>
    ```
 
-4. **Atributos importante**
-   - `required` en inputs del formulario
-   - `placeholder` para darle contexto al usuario
-   - `aria-label` o `alt` para accesibilidad
+4. **Validación de datos en servicios**
+   ```typescript
+   // ✅ Bien: validación en el servicio
+   crearPaso(paso: { nombre: string; embedCode: string }): Observable<Paso> {
+     if (!paso.nombre || !paso.embedCode) {
+       throw new Error('Nombre y embedCode son obligatorios');
+     }
+     return this.http.post<Paso>(this.apiUrl, paso);
+   }
+   ```
+
+5. **Manejo de errores con try/catch**
+   ```typescript
+   // ✅ Bien: manejo de errores
+   actualizarPaso(id: number, paso: Partial<Paso>): Observable<Paso> {
+     try {
+       return this.http.put<Paso>(`${this.apiUrl}/${id}`, paso).pipe(
+         catchError(error => {
+           console.error('Error al actualizar:', error);
+           return of(null as any);
+         })
+       );
+     } catch (error) {
+       console.error('Excepción:', error);
+       return of(null as any);
+     }
+   }
+   ```
+
+6. **Separar datos de UI**
+   ```typescript
+   // ✅ Bien: estado en servicio, UI en componente
+   pasoselection = this.pasosService.pasos$;
+   ```
+
+7. **Usar environment files**
+   ```typescript
+   // ✅ Bien: environments/environment.ts y environment.prod.ts
+   export const environment = {
+     production: false,
+     apiUrl: 'http://localhost:3000/api/v1'
+   };
+   ```
 
 #### ❌ DON'T - Evita hacer esto
 
-1. **No añadas estilos inline**
+1. **No hagas lógica en los templates**
    ```html
    <!-- ❌ Mal -->
-   <div style="color: red; font-size: 20px;">Mal</div>
+   <button (click)="complexCalculation(x, y, z)">Hacer cálculo</button>
    
    <!-- ✅ Bien -->
-   <div class="error-message">Bien</div>
+   <button (click)="onCalcularClick()">Hacer cálculo</button>
    ```
 
-2. **No hagas lógica en atributos**
-   ```html
-   <!-- ❌ Mal -->
-   <button onclick="if(x>5) doSomething();">Click</button>
-   
-   <!-- ✅ Bien -->
-   <button id="btn-action" class="btn-primary">Click</button>
-   ```
-
-3. **No hagas cambios al script o links sin actualizar app.js**
-
-### Checklist para Cambios en HTML
-- [ ] IDs únicos y descriptivos
-- [ ] Classes de estilos consistentes
-- [ ] Elementos agrupados lógicamente
-- [ ] Imports de CSS/JS al final de `</head>` o antes de `</body>`
-- [ ] Textos con `placeholder` y `aria-label` donde sea necesario
-
----
-
-## 🎨 CSS (styles.css)
-
-### Responsabilidades
-- Estilos visuales y tema
-- Diseño responsive
-- Animaciones y transiciones
-- Paleta de colores
-
-### Guía para Modificaciones
-
-#### ✅ DO - Lo que deberías hacer
-
-1. **Usar CSS Variables para colores**
-   ```css
-   :root {
-     --color-primary: #e94560;
-     --color-primary-light: #ff6b6b;
-     --color-bg-dark: #1a1a2e;
-     --color-border: rgba(255,255,255,0.1);
-   }
-   
-   .btn-primary {
-     background: var(--color-primary);
-   }
-   ```
-
-2. **Crear clases reutilizables**
-   ```css
-   /* Bien: utility class */
-   .card {
-     background: rgba(255,255,255,0.05);
-     border-radius: 16px;
-     padding: 20px;
-     border: 1px solid var(--color-border);
-   }
-   
-   /* Variante específica */
-   .paso-card {
-     @extend .card; /* o repetir propiedades */
-   }
-   ```
-
-3. **Responsive design con mobile-first**
-   ```css
-   /* Mobile por defecto */
-   .lista-pasos {
-     grid-template-columns: 1fr;
-   }
-   
-   /* Tablet y desktop */
-   @media (min-width: 768px) {
-     .lista-pasos {
-       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-     }
-   }
-   ```
-
-4. **Animaciones suaves**
-   ```css
-   .paso-card {
-     transition: transform 0.3s ease, box-shadow 0.3s ease;
-   }
-   
-   .paso-card:hover {
-     transform: translateY(-5px);
-   }
-   ```
-
-#### ❌ DON'T - Evita hacer esto
-
-1. **No uses !important**
-   ```css
-   /* ❌ Mal */
-   .btn { color: blue !important; }
-   
-   /* ✅ Bien */
-   .btn { color: blue; }
-   ```
-
-2. **No hardcodees colores**
-   ```css
-   /* ❌ Mal */
-   .btn { background: #e94560; }
-   
-   /* ✅ Bien */
-   .btn { background: var(--color-primary); }
-   ```
-
-3. **No confíes solo en hover (móviles)**
-   ```css
-   /* ❌ Incompleto */
-   .video-container:hover { display: block; }
-   
-   /* ✅ Mejor */
-   .video-container.active { display: block; }
-   ```
-
-4. **No uses width/height fijos en texto**
-   ```css
-   /* ❌ Mal (video se corta) */
-   .video-container iframe {
-     width: 560px;
-     height: 315px;
-   }
-   
-   /* ✅ Bien (responsive) */
-   .video-container {
-     position: relative;
-     width: 100%;
-     padding-bottom: 56.25%; /* 16:9 */
-   }
-   .video-container iframe {
-     position: absolute;
-     width: 100%;
-     height: 100%;
-   }
-   ```
-
-### Checklist para Cambios en CSS
-- [ ] Colores en variables CSS
-- [ ] Nombres de clases descriptivos
-- [ ] Responsive con `@media` queries
-- [ ] Hover/focus states apropiados
-- [ ] Transiciones fluidas
-- [ ] Sin !important
-- [ ] Consistencia con paleta existente
-
----
-
-## 💻 JavaScript (app.js)
-
-### Responsabilidades
-- Manipulación del DOM
-- Gestión de estado con localStorage
-- Manejo de eventos
-- Lógica de la aplicación
-
-### Guía para Modificaciones
-
-#### ✅ DO - Lo que deberías hacer
-
-1. **Funciones con responsabilidad única**
-   ```javascript
-   // ✅ Bien: cada función hace una cosa
-   function getPasos() { /* obtiene datos */ }
-   function savePasos(pasos) { /* guarda datos */ }
-   function renderPasos() { /* actualiza DOM */ }
-   
-   // ❌ Mal: función hace muchas cosas
-   function doEverything() { 
-     // obtiene datos
-     // valida
-     // guarda
-     // renderiza
-   }
-   ```
-
-2. **Validación de datos antes de guardar**
-   ```javascript
-   function agregarPaso(nombre, embedCode) {
-     // Validar
-     if (!nombre || !embedCode) {
-       alert('Completa todos los campos');
-       return false;
-     }
-     
-     if (!embedCode.includes('<iframe')) {
-       alert('Código embed no válido');
-       return false;
-     }
-     
-     // Guardar
-     const pasos = getPasos();
-     pasos.push({ nombre, embedCode });
-     savePasos(pasos);
-     return true;
-   }
-   ```
-
-3. **Escaping de HTML para evitar XSS**
-   ```javascript
-   // ✅ Bien: escapa el texto
-   function escapeHtml(text) {
-     const div = document.createElement('div');
-     div.textContent = text;
-     return div.innerHTML;
-   }
-   
-   // Uso:
-   `<h3>${escapeHtml(paso.nombre)}</h3>`
-   ```
-
-4. **Usar event delegation para listas dinámicas**
-   ```javascript
-   // Para múltiples elementos creados dinámicamente
-   document.addEventListener('click', function(e) {
-     if (e.target.classList.contains('btn-eliminar')) {
-       const index = e.target.dataset.index;
-       eliminarPaso(index);
-     }
-   });
-   ```
-
-5. **Separar datos de UI**
-   ```javascript
-   // ✅ Bien: estado separado
-   const pasos = getPasos(); // Estado
-   renderPasos(pasos); // UI basada en estado
-   
-   // ❌ Mal: lógica mezclada
-   const html = `...`;
-   document.innerHTML = html;
-   ```
-
-#### ❌ DON'T - Evita hacer esto
-
-1. **No hagas consultas al DOM repetidas**
-   ```javascript
-   // ❌ Mal: busca el elemento 3 veces
-   document.getElementById('lista').innerHTML = '';
-   document.getElementById('lista').innerHTML += html1;
-   document.getElementById('lista').innerHTML += html2;
-   
-   // ✅ Bien: una sola vez
-   const container = document.getElementById('lista');
-   container.innerHTML = html1 + html2;
-   ```
-
-2. **No uses global scope innecesariamente**
-   ```javascript
+2. **No imports directos a HTTP en componentes**
+   ```typescript
    // ❌ Mal
-   window.miUsuario = { nombre: 'Juan' };
+   @Component({ selector: 'app-test', template: `<button (click)="http.post(...)">...</button>` })
+   export class TestComponent {}
    
    // ✅ Bien
-   const usuarios = { miUsuario: { nombre: 'Juan' } };
+   @Component({ selector: 'app-test', template: `<button (click)="servicio.hacerAlgo()">...</button>` })
+   export class TestComponent {
+     constructor(public servicio: SomeService) {}
+   }
    ```
 
-3. **No debuguees con console.log en producción**
-   ```javascript
+3. **No uses global scope innecesariamente**
+   ```typescript
+   // ❌ Mal
+   window.appData = { pasos: [] };
+   
+   // ✅ Bien
+   // Usar services proporcionados en app.module.ts
+   ```
+
+4. **No debuguees con console.log en producción**
+   ```typescript
    // ❌ Mal
    console.log('Paso agregado:', paso);
    console.log('Storage:', localStorage);
    
    // ✅ Mejor: solo durante desarrollo
-   if (DEBUG) console.log('Paso:', paso);
+   if (environment.production) {
+     // silenciar
+   } else {
+     console.log('Paso:', paso);
+   }
    ```
 
-4. **No manipules HTML como string**
-   ```javascript
-   // ❌ Mal: vulnerable a XSS
-   container.innerHTML = '<p>' + userInput + '</p>';
+5. **No manipules HTML como string en componentes**
+   ```typescript
+   // ❌ Mal
+   this.elemento.innerHTML = `<p>${userInput}</p>`;
    
-   // ✅ Bien: usa textContent o métodos seguros
+   // ✅ Bien
    const p = document.createElement('p');
    p.textContent = userInput;
-   container.appendChild(p);
+   this.elemento.appendChild(p);
    ```
 
-5. **No uses localStorage sin try/catch**
-   ```javascript
-   // ❌ Mal: puede fallar
-   const data = JSON.parse(localStorage.getItem('key'));
-   
-   // ✅ Bien: maneja errores
+6. **No uses localStorage sin try/catch** (solo si es necesario)
+   ```typescript
+   // ✅ Bien: manejo de errores
    try {
-     const data = JSON.parse(localStorage.getItem('key')) || [];
+     const data = JSON.parse(localStorage.getItem('auth') || '{}');
+     this.userSubject.next(data);
    } catch (e) {
      console.error('Error al leer localStorage');
-     const data = [];
+     this.userSubject.next(null);
    }
+   ```
+
+7. **No saltes la validación en el backend**
+   ```typescript
+   // ❌ Mal: solo validación en frontend
+   // (cualquiera puede enviar peticiones POST directamente)
+   
+   // ✅ Bien: validación en ambos lados
+   // Frontend: validar antes de enviar
+   // Backend: validar en cada endpoint (ver server.js)
    ```
 
 ### Funciones Importantes del Proyecto
 
 | Función | Propósito | Entrada | Salida |
 |---------|-----------|---------|--------|
-| `getPasos()` | Obtiene lista de pasos | - | `Array[]` |
-| `savePasos(pasos)` | Guarda en localStorage | `Array` | - |
-| `renderPasos()` | Actualiza DOM | - | - |
-| `toggleVideo(index)` | Muestra/oculta video | `Number` | `Boolean` |
-| `escapeHtml(text)` | Sanitiza HTML | `String` | `String` |
-| `openModal()` | Abre formulario | - | - |
-| `closeModal()` | Cierra formulario | - | - |
+| `getPasos()` | Obtiene lista de pasos | - | `Observable<Paso[]>` |
+| `crearPaso(paso)` | Crear nuevo paso | `{ nombre, embedCode }` | `Observable<Paso>` |
+| `actualizarPaso(id, paso)` | Actualizar paso | `id: number, partial Paso` | `Observable<Paso>` |
+| `eliminarPaso(id)` | Eliminar paso | `id: number` | `Observable<boolean>` |
+| `login(usuario, contrasena)` | Iniciar sesión | `usuario: string, contrasena: string` | `Observable<boolean>` |
+| `logout()` | Cerrar sesión | - | `void` |
+| `esAdmin()` | Verificar rol admin | - | `boolean` |
 
-### Checklist para Cambios en JS
+### Checklist para Cambios en TypeScript/Angular
+
 - [ ] El código hace una cosa bien
-- [ ] Nombre de función describe qué hace
+- [ ] Nombre de función/componente describe qué hace
 - [ ] Validación de datos de entrada
-- [ ] Manejo de errores con try/catch
-- [ ] Sin lógica en HTML (onclick, etc)
-- [ ] localStorage protegido con try/catch
-- [ ] HTML escapado para seguridad
-- [ ] Sin variables globales innecesarias
+- [ ] Manejo de errores con try/catch o RxJS operators
+- [ ] Sin lógica en HTML templates (usar services)
+- [ ] Usar environment variables para URLs API
+- [ ] Probado con `ng test` y `docker-compose up`
+- [ ] Sin variables globales innecesarias (window, etc)
+- [ ] HTML escapado cuando se inserta contenido dinámico
+- [ ] Commit con descripción clara
 
 ---
 
-## 🔄 Flujo de Trabajo Recomendado
+## 🖥️ Backend (Node.js + Express)
 
-### Agregar una Nueva Característica
+### Responsabilidades
 
-1. **Empieza por HTML** (`index.html`)
-   - Define nuevos elementos
+- Servir la API REST CRUD
+- Gestionar la base de datos SQLite
+- Autenticación de administrador
+- Seguimiento de seguridad (helmet, CORS, logging)
 
-2. **Luego CSS** (`styles.css`)
-   - Estiliza los elementos
+### Guía para Modificaciones
 
-3. **Finalmente JavaScript** (`app.js`)
-   - Añade funcionalidad
-   - Interactúa con los nuevos elementos
+#### ✅ DO - Lo que deberías hacer
 
-### Ejemplo: Agregar Eliminar Pasos
+1. **Validar credenciales en cada endpoint protegido**
+   ```javascript
+   // ✅ Bien: validación en cada ruta sensible
+   app.post('/api/v1/pasos', (req, res) => {
+     const { usuario, contrasena, ...datos } = req.body;
+     if (usuario !== ADMIN_USER || contrasena !== ADMIN_PASS) {
+       return res.status(401).json({ success: false, message: 'Credenciales inválidas' });
+     }
+     // ... continuar con creación
+   });
+   ```
 
-**1️⃣ HTML**: Agregar botón
-```html
-<button class="btn-eliminar" data-index="${index}">🗑️</button>
-```
+2. **Usar parámetros preparados en SQLite**
+   ```javascript
+   // ✅ Bien: consultas preparadas contra SQL injection
+   db.prepare('INSERT INTO pasos (nombre, embedCode) VALUES (?, ?)').run(nombre, embedCode);
+   
+   // ❌ Mal: concatenación de strings
+   db.run(`INSERT INTO pasos (nombre, embedCode) VALUES ('${nombre}', '${embedCode}')`);
+   ```
 
-**2️⃣ CSS**: Estilizar botón
-```css
-.btn-eliminar {
-  background: #ff6b6b;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-```
+3. **Manejo centralizado de errores**
+   ```javascript
+   // ✅ Bien: middleware de error
+   app.use((err, req, res, next) => {
+     console.error('❌ Error sin manejar:', err);
+     res.status(500).json({ success: false, message: 'Error interno del servidor' });
+   });
+   ```
 
-**3️⃣ JavaScript**: Agregar función
-```javascript
-function eliminarPaso(index) {
-  const pasos = getPasos();
-  pasos.splice(index, 1);
-  savePasos(pasos);
-  renderPasos();
-}
+4. **Usar .env para configuración sensible**
+   ```javascript
+   // ✅ Bien: cargar con dotenv
+   require('dotenv').config();
+   const ADMIN_PASS = process.env.ADMIN_PASS || 'pasos2026';
+   
+   // ❌ Mal: credenciales hardcodeadas
+   // if (usuario === 'admin' && contrasena === 'pasos2026') // mal si se commitea
+   ```
 
-// Event listener
-document.addEventListener('click', function(e) {
-  if (e.target.classList.contains('btn-eliminar')) {
-    eliminarPaso(parseInt(e.target.dataset.index));
-  }
-});
-```
+5. **Usar mejor-sqlite3 o better-sqlite3 correctamente**
+   ```javascript
+   // ✅ Bien: crear instancia una vez
+   const db = new sqlite3('sqlite.db');
+   const stmt = db.prepare('INSERT INTO pasos (nombre, embedCode) VALUES (?, ?)');
+   stmt.run(nombre, embedCode);
+   ```
+
+6. **Probar endpoints antes de desplegar**
+   ```bash
+   # Con curl
+   curl -X GET http://localhost:3000/api/v1/pasos
+   
+   # Con Postman
+   # POST http://localhost:3000/api/v1/pasos
+   # Body: { "nombre": "Basic Step", "embedCode": "..." }
+   ```
+
+#### ❌ DON'T - Evita hacer esto
+
+1. **No uses SQL string concatenation**
+   ```javascript
+   // ❌ Mal
+   db.run(`SELECT * FROM pasos WHERE nombre = '${nombre}'`);
+   
+   // ✅ Bien
+   db.prepare('SELECT * FROM pasos WHERE nombre = ?').get(nombre);
+   ```
+
+2. **No inicies el servidor en puerto 80 sin configuración adecuada**
+   ```javascript
+   // ❌ Mal (en Docker, el puerto lo mapea compose)
+   app.listen(80, () => console.log('Corriendo en puerto 80'));
+   
+   // ✅ Bien
+   const PORT = process.env.PORT || 3000;
+   app.listen(PORT, () => console.log(`Corriendo en puerto ${PORT}`));
+   ```
+
+3. **No olvides exportar el app para tests**
+   ```javascript
+   // ✅ Bien
+   module.exports = app;
+   
+   // Permite: import { app } from './server' en tests
+   ```
+
+4. **No uses async/await incorrectamente en routes**
+   ```javascript
+   // ✅ Bien
+   app.post('/', async (req, res) => { ... });
+   
+   // ❌ Mal (sin async, callback nesting profundo)
+   app.post('/', (req, res) => { 
+     setTimeout(() => { ... }, 100); // callback hell
+   });
+   ```
+
+5. **No ignores los warnings de better-sqlite3**
+   ```javascript
+   // ✅ Bien: manejar errores de BD
+   try {
+     const result = stmt.run(datos);
+   } catch (err) {
+     console.error('Error en BD:', err);
+     res.status(500).json({ success: false, message: 'Error de base de datos' });
+   }
+   ```
+
+### Checklist para Cambios en Backend/Node.js
+
+- [ ] Endpoint validado con credenciales admin
+- [ ] Queries SQL usando parámetros preparados
+- [ ] Errores manejados con mensajes apropiados
+- [ ] Puerto configurado vía .env / process.env
+- [ ] `module.exports = app` al final del archivo
+- [ ] Probado con `npm run dev` y `docker-compose up`
+- [ ] Helmet, CORS y morgan configurados
+- [ ] No hay SQL string concatenation
+- [ ] Documentado en docs/api/endpoints.md si es nuevo endpoint
 
 ---
 
-## 📋 Configuraciones Útiles
+## 🐳 Docker y Despliegue
 
-### Estructura de un Nuevo Modal
-```javascript
-function abrirModal(tipo) {
-  const modal = document.getElementById('modal-' + tipo);
-  modal.classList.remove('hidden');
-}
+### Responsabilidades
 
-function cerrarModal(tipo) {
-  const modal = document.getElementById('modal-' + tipo);
-  modal.classList.add('hidden');
-}
-```
+- Orquestar contenedores Docker
+- Gestionar builds multi-stage
+- Configurar puertos y volúmenes
+- Facilitar despliegue en un solo comando
 
-### Patrón para Renderizar Listas
-```javascript
-function render(items) {
-  const html = items.map((item, i) => `
-    <div class="item" data-id="${i}">
-      <h3>${escapeHtml(item.nombre)}</h3>
-    </div>
-  `).join('');
-  
-  document.getElementById('container').innerHTML = html;
-}
-```
+### Guía para Modificaciones
 
-### Patrón para Validación
-```javascript
-const validators = {
-  isNombreValido: (nombre) => nombre.trim().length > 0,
-  isCodeValido: (code) => code.includes('<iframe'),
-  isURL: (url) => /^https?:\/\//.test(url)
-};
+#### ✅ DO - Lo que deberías hacer
 
-function validar(datos) {
-  if (!validators.isNombreValido(datos.nombre)) {
-    throw new Error('Nombre inválido');
-  }
-  // más validaciones...
-}
-```
+1. **Usar docker-compose up --build para desarrollo**
+   ```bash
+   docker-compose up --build
+   ```
+   Esto levantará:
+   - Backend Node.js en puerto 3000
+   - Nginx en puerto 8080 sirviendo Angular
+
+2. **Usar volúmenes para desarrollo**
+   ```yaml
+   # ✅ Bien: sincronizar código fuente
+   volumes:
+     - ./backend:/app/backend  # cambios en backend se reflejan al instante
+     - ./frontend/angular/src:/app/frontend/angular/src  # cambios en frontend
+   ```
+
+3. **Usar .env en docker-compose**
+   ```yaml
+   # ✅ Bien
+   environment:
+     - NODE_ENV=development
+     - DATABASE_PATH=/app/backend/sqlite.db
+   ```
+
+4. **Reconstruir después de cambios mayores**
+   ```bash
+   docker-compose down
+   docker-compose up --build  # rebuilds imágenes modificadas
+   ```
+
+5. **Revisar puertos conflictivos**
+   ```bash
+   # ✅ Bien: puertos definidos en docker-compose.yml
+   ports:
+     - "3000:3000"  # backend
+     - "8080:80"    # nginx/frontend
+   ```
+
+6. **Persistir la base de datos**
+   ```yaml
+   # ✅ Bien: volumen para SQLite
+   volumes:
+     - ./backend/sqlite.db:/app/backend/sqlite.db
+   ```
+
+7. **Revisar logs regularmente**
+   ```bash
+   docker-compose logs -f    # ver todos los logs
+   docker-compose logs -f backend  # solo backend
+   docker-compose logs -f frontend   # solo frontend
+   ```
+
+#### ❌ DON'T - Evita hacer esto
+
+1. **No commits el archivo sqlite.db a git**
+   ```bash
+   # ✅ Bien: .gitignore ya incluye sqlite.db
+   # (ver .gitignore abajo)
+   
+   # ❌ Mal: commitear la base de datos
+   git add backend/sqlite.db
+   ```
+
+2. **No modifiques Dockerfile sin entender multi-stage builds**
+   ```yaml
+   # ✅ Bien: mantener estructura existente a menos que sea necesario
+   # Los stages son: frontend-build, backend-build, production
+   
+   # ❌ Mal: complicar innecesariamente la construcción
+   ```
+
+3. **No olvides detener contenedores antes de cambios mayores**
+   ```bash
+   docker-compose down  # detener y limpiar
+   ```
+
+4. **No uses `latest` tags en producción**
+   ```bash
+   # ✅ Bien: usar versiones específicas o SHA
+   image: node:20-alpine
+   
+   # ❌ Mal: image: node:latest (cambios inesperados)
+   ```
+
+### Checklist para Docker
+
+- [ ] `docker-compose up --build` levanta todos los servicios
+- [ ] Accede a http://localhost:8080 (frontend)
+- [ ] Accede a http://localhost:3000/api/v1/pasos (API)
+- [ ] Los volúmenes de desarrollo sincronizan cambios
+- [ ] sqlite.db persiste entre reinicios
+- [ ] No hay contenedores huérfanos (`docker-compose down`)
+- [ ] Puertos 3000 y 8080 son libres en el host
+- [ ] .env variables are passed correctly to containers
 
 ---
 
-## 🐛 Debug y Testing
+## 📄 HTML (ya no usado directamente - reemplazado por Angular)
 
-### Console Statements Útiles
-```javascript
-// Ver qué hay en localStorage
-console.table(getPasos());
+Dado que el frontend es ahora Angular, los archivos HTML tradicionales han sido reemplazados por componentes Angular. Si necesitas agregar contenido estático:
 
-// Limpiar localStorage
-localStorage.clear();
+- ✅ Agregar en `frontend/angular/src/index.html` (página de entrada)
+- ✅ Los componentes usan `.html` en `src/app/*/`
+- ✅ Los templates usan Material Design components
+- ✅ Nunca agregar lógica `onclick` directamente - usar servicios y event binding
 
-// Ver un elemento específico
-console.log(document.getElementById('modal'));
-```
+---
 
-### Testing Manual
-- [ ] Agregar paso con nombre vacío → debe fallar
-- [ ] Agregar paso sin código embed → debe fallar
-- [ ] Agregar paso válido → debe guardarse
-- [ ] Cerrar/abrir navegador → datos persisten
-- [ ] Click en paso → video se abre/cierra
-- [ ] Responsive en móvil/tablet/desktop
+## 📦 Dependencias Clave
+
+### Backend (package.json)
+- `express` - Servidor HTTP
+- `better-sqlite3` - Base de datos SQLite
+- `helmet` - Security headers
+- `cors` - CORS configurado
+- `morgan` - HTTP request logging
+- `dotenv` - Variables de entorno
+
+### Frontend (angular/package.json)
+- `@angular/animations` - Animaciones del framework
+- `@angular/common` - Servicios comunes
+- `@angular/core` - Core del framework
+- `@angular/forms` - Formularios reactivos
+- `@angular/router` - Enrutamiento
+- `rxjs` - Programación reactiva
+- `@angular/material` - Componentes UI Material Design
+
+---
+
+## 🛡️ Seguridad
+
+### Reglas Obligatorias
+
+1. **Nunca commitear `.env`** - contiene credenciales sensibles
+2. **Siempre validar en backend** - el frontend puede ser bypassed
+3. **Usar parámetros preparados** - prevenir SQL injection en SQLite
+4. **Helmet headers siempre activados** - en server.js
+5. **CORS configurado solo para dominios conocidos** - en producción
+
+### Configuraciones Actuales
+
+- **Backend**: helmet(), cors(), morgan('combined')
+- **Frontend**: AuthGuard protege rutas, login requiere credenciales
+- **Base de datos**: SQLite file-based, persiste en `backend/sqlite.db`
+- **Entorno**: `.env` no subido a git (está en `.gitignore`)
 
 ---
 
 ## 📚 Recursos Útiles
 
 - **MDN Web Docs**: https://developer.mozilla.org
-- **localStorage API**: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
-- **DOM Manipulation**: https://developer.mozilla.org/en-US/docs/Web/API/Document
-- **CSS Grid**: https://css-tricks.com/snippets/css/complete-guide-grid/
-- **Responsive Design**: https://web.dev/responsive-web-design-basics/
+- **Angular Documentation**: https://angular.dev/docs
+- **Node.js API**: https://nodejs.org/docs
+- **SQLite Docs**: https://www.sqlite.org/docs.html
+- **Docker Compose**: https://docs.docker.com/compose/
+- **better-sqlite3**: https://github.com/WiseLibs/better-sqlite3
+- **Material Angular**: https://material.angular.io
 
 ---
 
 ## ✅ Antes de Hacer Commit
 
-1. **HTML**: Estructura clara, sin estilos inline
-2. **CSS**: Variables de colores, responsive, sin !important
-3. **JS**: Funciones puras, sin globals, datos validados
-4. **Testing**: Prueba en movil/tablet/desktop
-5. **Performance**: localStorage funciona rápido
-6. **Seguridad**: HTML escapado, sin eval()
+1. **TypeScript/Angular**: 
+   - [ ] Código hace una cosa bien
+   - [ ] Sin variables globales innecesarias
+   - [ ] Validación de datos implementada
+   - [ ] Manejo de errores considerado
+   - [ ] Probado localmente
+
+2. **Backend/Node.js**:
+   - [ ] Endpoint probado con Postman/cURL
+   - [ ] Credenciales validadas
+   - [ ] Queries SQL seguras (parametrizadas)
+   - [ ] Errores manejados apropiadamente
+   - [ ] `.env` no modificado (o creado si es nuevo)
+
+3. **Docker**:
+   - [ ] `docker-compose up --build` funciona
+   - [ ] Frontend accesible en 8080
+   - [ ] API accesible en 3000
+   - [ ] Sin contenedores huérfanos
+
+4. **Documentación**:
+   - [ ] AGENTS.md coherente con cambios
+   - [ ] README.md actualizado si es necesario
+   - [ ] endpoints.md actualizado si hay nuevos endpoints
+   - [ ] CHANGELOG.md actualizado con versión
 
 ---
 
-**Última actualización**: Abril 2026
+## Ramas Git
+
+El proyecto usa estrategia de ramas:
+
+- `desa` - Desarrollo donde se integran las nuevas características
+- `pro` - Producción, lista para desplegar en Oracle Cloud Free Tier
+- `main` - Versión stable, tags de release
+
+### Flujo de Trabajo
+
+1. Crear rama desde `desa`: `git checkout -b nueva-caracteristica desa`
+2. Realizar cambios y commits
+3. Probar con `docker-compose up --build`
+4. Hacer merge a `pro` cuando esté funcional
+5. Desplegar con `docker-compose up -d` en el servidor
+
+---
+
+**Última actualización**: Diciembre 2026 - Reestructuración completa a Angular + Node.js + SQLite + Docker

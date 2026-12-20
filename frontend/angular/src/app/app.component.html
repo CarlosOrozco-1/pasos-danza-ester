@@ -1,0 +1,23 @@
+<!-- Header -->
+<mat-toolbar color="primary">
+  <span>IGlesia de Cristo Restauración Familiar</span>
+  <span class="spacer"></span>
+  
+  <!-- Información de usuario -->
+  <mat-icon>person</mat-icon>
+  <span *ngIf="isAdmin; else publico">
+    <strong>{{ userName }}</strong>
+  </span>
+  <ng-template #publico>
+    <span>Modo: Público</span>
+  </ng-template>
+  
+  <button mat-icon-button (click)="onLogout()" *ngIf="isAdmin">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- Contenido principal -->
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
