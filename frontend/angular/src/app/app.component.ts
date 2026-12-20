@@ -25,12 +25,12 @@ import { AuthService } from './services/auth.service';
 })
 export class AppComponent {
   readonly paleta = [
-    { nombre: 'Vino', color: '#A10D27' },
-    { nombre: 'Ciruela', color: '#62050D' },
-    { nombre: 'Índigo', color: '#1E1251' },
-    { nombre: 'Rosa', color: '#E7272E' },
-    { nombre: 'Rosa suave', color: '#E8B1A8' },
-    { nombre: 'Malva', color: '#A08496' }
+    { nombre: 'Vino suave', color: '#A94F63' },
+    { nombre: 'Ciruela', color: '#743343' },
+    { nombre: 'Índigo', color: '#5B5A8C' },
+    { nombre: 'Coral', color: '#E38E8E' },
+    { nombre: 'Rosa suave', color: '#F0CBC4' },
+    { nombre: 'Malva', color: '#BFA9B2' }
   ];
 
   constructor(public authService: AuthService, private router: Router) {}

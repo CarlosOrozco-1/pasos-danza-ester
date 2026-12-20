@@ -1,9 +1,9 @@
 <section class="pasos">
   <div class="encabezado">
     <div>
-      <span class="overline">NUESTRO REPERTORIO</span>
-      <h2>Pasos de danza</h2>
-      <p class="intro">Selecciona un paso para ver el video. Solo las administradoras pueden editar el repertorio.</p>
+      <span class="overline">DEPARTAMENTO DE DANZA ESTER</span>
+      <h2>Nuestros pasos</h2>
+      <p class="intro">Toca el nombre de un paso para ver su video.</p>
     </div>
 
     <a *ngIf="authService.esAdmin()" mat-flat-button color="primary" routerLink="/admin/nuevo">
@@ -22,28 +22,21 @@
     Todavía no hay pasos registrados.
   </p>
 
-  <div class="pasos-grid">
-    <mat-card class="paso-card" *ngFor="let paso of pasos; let i = index" [style.--indice]="i">
-      <div class="cinta" aria-hidden="true">✦</div>
+  <div class="pasos-lista">
+    <article class="paso-fila" *ngFor="let paso of pasos; let i = index" [style.--indice]="i">
+      <div class="numero">{{ i + 1 }}</div>
 
-      <mat-card-header>
-        <mat-card-title>{{ paso.nombre }}</mat-card-title>
-        <mat-card-subtitle>Paso {{ i + 1 }} del repertorio</mat-card-subtitle>
-      </mat-card-header>
+      <div class="datos">
+        <button class="nombre-paso" type="button" (click)="verVideo(paso)">
+          {{ paso.nombre }}
+        </button>
+        <span class="subtitulo">Toca para ver el video</span>
+      </div>
 
-      <mat-card-content>
-        <mat-chip-set aria-label="Estado del video">
-          <mat-chip>Video disponible</mat-chip>
-        </mat-chip-set>
-      </mat-card-content>
-
-      <mat-card-actions>
-        <a mat-flat-button color="primary" [routerLink]="['/video', paso.id]">Ver video</a>
-        <ng-container *ngIf="authService.esAdmin()">
-          <a mat-stroked-button [routerLink]="['/admin/editar', paso.id]">Editar</a>
-          <button mat-button color="warn" type="button" (click)="eliminar(paso)">Eliminar</button>
-        </ng-container>
-      </mat-card-actions>
-    </mat-card>
+      <div class="acciones" *ngIf="authService.esAdmin()">
+        <a mat-stroked-button [routerLink]="['/admin/editar', paso.id]">Editar</a>
+        <button mat-button color="warn" type="button" (click)="eliminar(paso)">Eliminar</button>
+      </div>
+    </article>
   </div>
 </section>

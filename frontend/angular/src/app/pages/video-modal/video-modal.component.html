@@ -1,0 +1,29 @@
+<div class="modal">
+  <header class="cabecera">
+    <div>
+      <span class="overline">DEPARTAMENTO DE DANZA ESTER</span>
+      <h2 mat-dialog-title>{{ data.nombre }}</h2>
+    </div>
+    <button mat-icon-button type="button" class="cerrar" aria-label="Cerrar video" (click)="cerrar()">
+      ✕
+    </button>
+  </header>
+
+  <mat-dialog-content class="contenido">
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div class="video-wrapper" *ngIf="videoUrl">
+      <iframe
+        [src]="videoUrl"
+        [title]="'Video de ' + data.nombre"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="acciones">
+    <span class="nota">Se reproduce automáticamente en bucle y silenciado. Puedes activar el sonido, pausarlo o cerrarlo.</span>
+    <button mat-flat-button color="primary" type="button" (click)="cerrar()">Cerrar</button>
+  </mat-dialog-actions>
+</div>

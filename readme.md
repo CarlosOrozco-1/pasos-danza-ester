@@ -47,30 +47,32 @@ El proyecto ha sido reestructurado en 4 carpetas principales:
 
 ### Para Usuario Público
 - ✅ Ver lista de pasos de danza
-- ✅ Reproduir videos en lightbox (YouTube embed)
+- ✅ Reproducir videos en un modal, automáticamente y en bucle (YouTube embed)
 - ❌ No pueden agregar/editar/eliminar pasos
 - ❌ No pueden subir videos al sistema
 
 ## Diseño y paleta de colores
 
-La interfaz está pensada para el departamento de danza de jóvenes mujeres: elegante,
-dinámica y con movimiento sutil. La paleta se extrajo de las imágenes ubicadas en
+La interfaz está pensada para el **Departamento de Danza Ester**: elegante, dinámica
+y con movimiento sutil. La paleta suave se extrajo de las imágenes ubicadas en
 `/mnt/Data_CO/RestauracionFamiliar/Imagenes/Ester/`:
 
 | Color | Hex | Uso |
 |-------|-----|-----|
-| Vino | `#A10D27` | Color primario (Material), títulos y botones |
-| Ciruela | `#62050D` | Degradados de cabecera y sombras |
-| Índigo | `#1E1251` | Acento frío, orbes de fondo |
-| Coral | `#E7272E` | Énfasis e itálicas del hero |
-| Rosa suave | `#E8B1A8` | Fondos, resaltados y orbes |
-| Malva | `#A08496` | Textos secundarios y subdivisiones |
-| Crema | `#FFF8F6` | Fondo general |
+| Vino suave | `#A94F63` | Color primario (Material), títulos y botones |
+| Ciruela | `#743343` | Degradados de cabecera y sombras |
+| Índigo suave | `#5B5A8C` | Acento frío, orbes de fondo |
+| Coral suave | `#E38E8E` | Énfasis del hero y modal |
+| Rosa suave | `#F0CBC4` | Fondos, resaltados y orbes |
+| Malva | `#BFA9B2` | Textos secundarios y subdivisiones |
+| Crema | `#FFF9F7` | Fondo general |
 
 El tema de Angular Material se define en `frontend/angular/src/styles.scss` con
-`mat.define-light-theme()`, usando la paleta de vino como `primary` y la paleta rosa
-como `accent`. Incluye animaciones de fondo, orbes flotantes, entrada escalonada de
-tarjetas y respeto a `prefers-reduced-motion`.
+`mat.define-light-theme()`, usando la paleta de vino suave como `primary` y la paleta
+rosa como `accent`. Los videos se abren al tocar el nombre del paso en un modal que
+reproduce automáticamente en bucle, con controles para pausar o cerrar. Incluye animaciones
+de fondo, orbes flotantes, entrada escalonada de la lista y respeto a
+`prefers-reduced-motion`.
 
 ## Despliegue con Docker
 

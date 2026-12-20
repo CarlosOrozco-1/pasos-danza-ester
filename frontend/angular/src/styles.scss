@@ -1,59 +1,26 @@
 @use '@angular/material' as mat;
 
 // ============================================================
-// Paleta extraída de las imágenes de Ester
-// vino #A10D27 | ciruela #62050D | índigo #1E1251
-// rosa #E7272E | rosa suave #E8B1A8 | malva #A08496 | crema #FFF8F6
+// Paleta suave extraída de las imágenes de Ester
+// vino #A94F63 | ciruela #743343 | índigo #5B5A8C
+// coral #E38E8E | rosa #F0CBC4 | malva #BFA9B2 | crema #FFF9F7
 // ============================================================
 
 $wine-palette: (
-  50: #fff4f6,
-  100: #ffe1e6,
-  200: #ffc2cc,
-  300: #f696a7,
-  400: #e86b81,
-  500: #d64560,
-  600: #a10d27,
-  700: #890b1d,
-  800: #62050d,
-  900: #3d0208,
-  A100: #ff8fa3,
-  A200: #f45d78,
-  A400: #d6193c,
-  A700: #a10d27,
-  contrast: (
-    50: rgba(0, 0, 0, 0.87),
-    100: rgba(0, 0, 0, 0.87),
-    200: rgba(0, 0, 0, 0.87),
-    300: rgba(0, 0, 0, 0.87),
-    400: #ffffff,
-    500: #ffffff,
-    600: #ffffff,
-    700: #ffffff,
-    800: #ffffff,
-    900: #ffffff,
-    A100: rgba(0, 0, 0, 0.87),
-    A200: #ffffff,
-    A400: #ffffff,
-    A700: #ffffff
-  )
-);
-
-$rose-palette: (
-  50: #fff5f4,
-  100: #ffe4e1,
-  200: #e8b1a8,
-  300: #e79490,
-  400: #ec6a6a,
-  500: #e7272e,
-  600: #c41f28,
-  700: #9d1a22,
-  800: #75141b,
-  900: #4b0a0f,
-  A100: #ffd0cb,
-  A200: #ff9f96,
-  A400: #ff6156,
-  A700: #d81922,
+  50: #fff6f7,
+  100: #fbe7ea,
+  200: #f3ccd4,
+  300: #e9aab7,
+  400: #dc8799,
+  500: #c96a7f,
+  600: #a94f63,
+  700: #904252,
+  800: #743343,
+  900: #552431,
+  A100: #f3ccd4,
+  A200: #e9aab7,
+  A400: #c96a7f,
+  A700: #904252,
   contrast: (
     50: rgba(0, 0, 0, 0.87),
     100: rgba(0, 0, 0, 0.87),
@@ -68,6 +35,39 @@ $rose-palette: (
     A100: rgba(0, 0, 0, 0.87),
     A200: rgba(0, 0, 0, 0.87),
     A400: #ffffff,
+    A700: #ffffff
+  )
+);
+
+$rose-palette: (
+  50: #fff8f7,
+  100: #fdece9,
+  200: #f0cbc4,
+  300: #ecb0aa,
+  400: #e89d99,
+  500: #e38e8e,
+  600: #c9797b,
+  700: #a96467,
+  800: #8b4f52,
+  900: #63373a,
+  A100: #fdece9,
+  A200: #f0cbc4,
+  A400: #e89d99,
+  A700: #a96467,
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: rgba(0, 0, 0, 0.87),
+    400: rgba(0, 0, 0, 0.87),
+    500: rgba(0, 0, 0, 0.87),
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: rgba(0, 0, 0, 0.87),
+    A200: rgba(0, 0, 0, 0.87),
+    A400: rgba(0, 0, 0, 0.87),
     A700: #ffffff
   )
 );
@@ -90,14 +90,14 @@ $dance-theme: mat.define-light-theme(
 @include mat.all-component-themes($dance-theme);
 
 :root {
-  --wine: #a10d27;
-  --wine-dark: #62050d;
-  --plum: #1e1251;
-  --coral: #e7272e;
-  --rose: #e8b1a8;
-  --mauve: #a08496;
-  --cream: #fff8f6;
-  --ink: #2b1420;
+  --wine: #a94f63;
+  --wine-dark: #743343;
+  --plum: #5b5a8c;
+  --coral: #e38e8e;
+  --rose: #f0cbc4;
+  --mauve: #bfa9b2;
+  --cream: #fff9f7;
+  --ink: #3b2a33;
 }
 
 * {
@@ -115,10 +115,10 @@ body {
   font-family: Georgia, 'Times New Roman', serif;
   background-color: var(--cream);
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(232, 177, 168, 0.45), transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(30, 18, 81, 0.18), transparent 34%),
-    radial-gradient(circle at 50% 100%, rgba(161, 13, 39, 0.14), transparent 45%),
-    linear-gradient(135deg, #fffaf9 0%, #fff4f2 50%, #f9eef1 100%);
+    radial-gradient(circle at 12% 18%, rgba(240, 203, 196, 0.5), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(91, 90, 140, 0.16), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(169, 79, 99, 0.12), transparent 45%),
+    linear-gradient(135deg, #fffdfc 0%, #fff6f5 50%, #faf0f1 100%);
   background-size: 180% 180%;
   animation: aurora 22s ease-in-out infinite alternate;
 }
@@ -151,6 +151,16 @@ a {
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--wine), var(--plum));
   border-radius: 10px;
+}
+
+// Modal de video: superficie redondeada y acorde al tema
+.video-modal-panel .mat-mdc-dialog-surface,
+.video-modal-panel .mat-mdc-dialog-container {
+  border-radius: 20px !important;
+  background: linear-gradient(160deg, #ffffff, #fff5f4) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(116, 51, 67, 0.28) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

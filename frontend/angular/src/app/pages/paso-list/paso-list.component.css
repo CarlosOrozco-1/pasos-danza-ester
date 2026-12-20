@@ -3,7 +3,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   flex-wrap: wrap;
 }
 
@@ -46,71 +46,106 @@ h2 {
   color: var(--wine);
 }
 
-.pasos-grid {
+.pasos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.paso-fila {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.95), rgba(255, 245, 244, 0.85));
+  border: 1px solid rgba(169, 79, 99, 0.16);
+  box-shadow: 0 8px 24px rgba(116, 51, 67, 0.08);
+  animation: aparecer 0.5s ease both;
+  animation-delay: calc(var(--indice, 0) * 80ms);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.paso-fila:hover {
+  transform: translateX(4px);
+  box-shadow: 0 14px 32px rgba(116, 51, 67, 0.15);
+}
+
+.numero {
+  flex: 0 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.4rem;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wine), var(--coral));
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(169, 79, 99, 0.25);
 }
 
-.paso-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px !important;
-  background: linear-gradient(155deg, #ffffff 0%, #fff7f6 100%) !important;
-  border: 1px solid rgba(161, 13, 39, 0.12);
-  box-shadow: 0 10px 30px rgba(98, 5, 13, 0.09) !important;
-  transform: translateY(0);
-  animation: aparecer 0.55s ease both;
-  animation-delay: calc(var(--indice, 0) * 90ms);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
-.paso-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--wine), var(--coral), var(--plum));
-}
-
-.paso-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 22px 45px rgba(98, 5, 13, 0.18) !important;
-}
-
-.cinta {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  color: var(--rose);
-  font-size: 1.6rem;
-  opacity: 0.75;
-}
-
-mat-card-title {
+.nombre-paso {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--wine-dark);
-  font-size: 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-mat-card-subtitle {
+.nombre-paso:hover,
+.nombre-paso:focus-visible {
+  color: var(--coral);
+  border-color: var(--rose);
+  outline: none;
+}
+
+.subtitulo {
   color: var(--mauve);
   font-family: Arial, sans-serif;
+  font-size: 0.8rem;
 }
 
-mat-card-actions {
+.acciones {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem 1rem !important;
+  flex-wrap: wrap;
 }
 
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .paso-fila {
+    flex-wrap: wrap;
+    padding: 0.9rem 1rem;
+  }
+  .acciones {
+    width: 100%;
+    padding-left: 58px;
   }
 }

@@ -6,7 +6,7 @@
   <mat-toolbar class="barra">
     <a class="marca" routerLink="/">
       <span class="marca-simbolo">✦</span>
-      <span>Danza Femenina Juvenil</span>
+      <span>Departamento de Danza Ester</span>
     </a>
 
     <span class="espaciador"></span>
@@ -23,11 +23,11 @@
 
   <header class="hero">
     <div class="hero-contenido">
-      <span class="etiqueta">DEPARTAMENTO DE DANZA · JÓVENES MUJERES</span>
-      <h1>Cada paso, <em>una historia</em></h1>
+      <span class="etiqueta">DEPARTAMENTO DE DANZA ESTER</span>
+      <h1>Nuestros <em>pasos de danza</em></h1>
       <p>
-        Un espacio para crear, expresarse y celebrar el movimiento. Aquí guardamos
-        nuestros pasos de danza y los videos que nos inspiran.
+        Un espacio para compartir el repertorio del Departamento de Danza Ester.
+        Toca el nombre de un paso para ver su video.
       </p>
 
       <div class="hero-acciones">
@@ -38,7 +38,7 @@
       </div>
 
       <mat-chip-listbox class="paleta" aria-label="Paleta de colores del sitio">
-        <mat-chip *ngFor="let color of paleta" [style.--chip-color]="color.color">
+        <mat-chip *ngFor="let color of paleta">
           <span class="punto" [style.background]="color.color"></span>
           {{ color.nombre }}
         </mat-chip>
@@ -61,7 +61,7 @@
 
   <footer class="pie">
     <span>✦</span>
-    <span>Danza Femenina Juvenil · Nuestro corazón suspira</span>
+    <span>Departamento de Danza Ester</span>
     <span>✦</span>
   </footer>
 </div>
