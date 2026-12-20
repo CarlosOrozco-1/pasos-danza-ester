@@ -51,28 +51,37 @@ El proyecto ha sido reestructurado en 4 carpetas principales:
 - ❌ No pueden agregar/editar/eliminar pasos
 - ❌ No pueden subir videos al sistema
 
-## Diseño y paleta de colores
+## Módulos de la interfaz
 
-La interfaz está pensada para el **Departamento de Danza Ester**: elegante, dinámica
-y con movimiento sutil. La paleta suave se extrajo de las imágenes ubicadas en
-`/mnt/Data_CO/RestauracionFamiliar/Imagenes/Ester/`:
+| Ruta | Módulo | Contenido |
+|------|--------|-----------|
+| `/` | Bienvenida | Presentación, espacio para compartir los pasos, Salmo 149:3 y flor animada |
+| `/pasos` | Pasos | Lista de pasos; al tocar el nombre se abre el modal del video |
+| `/login` | Acceso admin | Ingreso de credenciales para gestionar pasos |
 
-| Color | Hex | Uso |
-|-------|-----|-----|
-| Vino suave | `#A94F63` | Color primario (Material), títulos y botones |
-| Ciruela | `#743343` | Degradados de cabecera y sombras |
-| Índigo suave | `#5B5A8C` | Acento frío, orbes de fondo |
-| Coral suave | `#E38E8E` | Énfasis del hero y modal |
-| Rosa suave | `#F0CBC4` | Fondos, resaltados y orbes |
-| Malva | `#BFA9B2` | Textos secundarios y subdivisiones |
-| Crema | `#FFF9F7` | Fondo general |
+El encabezado concentra el acceso a **Inicio**, **Pasos**, **Ingreso admin**, **Nuevo paso**
+y **Salir**. El nombre del departamento aparece únicamente en el encabezado.
 
-El tema de Angular Material se define en `frontend/angular/src/styles.scss` con
-`mat.define-light-theme()`, usando la paleta de vino suave como `primary` y la paleta
-rosa como `accent`. Los videos se abren al tocar el nombre del paso en un modal que
-reproduce automáticamente en bucle, con controles para pausar o cerrar. Incluye animaciones
-de fondo, orbes flotantes, entrada escalonada de la lista y respeto a
-`prefers-reduced-motion`.
+## Paleta de colores (referencia técnica)
+
+La paleta suave se extrajo de las imágenes ubicadas en
+`/mnt/Data_CO/RestauracionFamiliar/Imagenes/Ester/` y se aplica en
+`frontend/angular/src/styles.scss`:
+
+| Color | Hex |
+|-------|-----|
+| Vino suave | `#A94F63` |
+| Ciruela | `#743343` |
+| Índigo suave | `#5B5A8C` |
+| Coral suave | `#E38E8E` |
+| Rosa suave | `#F0CBC4` |
+| Malva | `#BFA9B2` |
+| Crema | `#FFF9F7` |
+
+El tema de Angular Material usa `mat.define-light-theme()` con la paleta de vino suave
+como `primary` y la rosa como `accent`. No se muestran descripciones de colores en la
+página. Los videos se reproducen automáticamente en bucle dentro de un modal, con
+controles para pausar, activar sonido o cerrar. Se respeta `prefers-reduced-motion`.
 
 ## Despliegue con Docker
 
@@ -184,7 +193,8 @@ docker compose logs -f
 │   ├── changelog.md
 │   ├── firebase-implementation.md
 │   ├── firebase-setup.md
-│   └── git-branches.md
+│   ├── git-branches.md
+│   └── syncthing-hallazgo.md
 │
 └── readme.md            # Esta documentación
 ```
