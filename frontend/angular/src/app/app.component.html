@@ -1,14 +1,67 @@
-<header class="app-header">
-  <a class="brand" routerLink="/">Pasos de Danza</a>
+<div class="pagina">
+  <span class="orb orb-uno" aria-hidden="true"></span>
+  <span class="orb orb-dos" aria-hidden="true"></span>
+  <span class="orb orb-tres" aria-hidden="true"></span>
 
-  <nav>
-    <a routerLink="/">Pasos</a>
-    <a *ngIf="authService.esAdmin()" routerLink="/admin/nuevo">Nuevo paso</a>
-    <a *ngIf="!authService.esAdmin()" routerLink="/login">Ingresar</a>
-    <button *ngIf="authService.esAdmin()" type="button" (click)="onLogout()">Salir</button>
-  </nav>
-</header>
+  <mat-toolbar class="barra">
+    <a class="marca" routerLink="/">
+      <span class="marca-simbolo">✦</span>
+      <span>Danza Femenina Juvenil</span>
+    </a>
 
-<main class="app-main">
-  <router-outlet></router-outlet>
-</main>
+    <span class="espaciador"></span>
+
+    <nav class="navegacion">
+      <a mat-button routerLink="/">Pasos</a>
+      <a *ngIf="authService.esAdmin()" mat-button routerLink="/admin/nuevo">Nuevo paso</a>
+      <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">Ingresar</a>
+      <button *ngIf="authService.esAdmin()" mat-stroked-button type="button" (click)="onLogout()">
+        Salir
+      </button>
+    </nav>
+  </mat-toolbar>
+
+  <header class="hero">
+    <div class="hero-contenido">
+      <span class="etiqueta">DEPARTAMENTO DE DANZA · JÓVENES MUJERES</span>
+      <h1>Cada paso, <em>una historia</em></h1>
+      <p>
+        Un espacio para crear, expresarse y celebrar el movimiento. Aquí guardamos
+        nuestros pasos de danza y los videos que nos inspiran.
+      </p>
+
+      <div class="hero-acciones">
+        <a mat-flat-button color="primary" routerLink="/">Ver los pasos</a>
+        <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">
+          Acceso admin
+        </a>
+      </div>
+
+      <mat-chip-listbox class="paleta" aria-label="Paleta de colores del sitio">
+        <mat-chip *ngFor="let color of paleta" [style.--chip-color]="color.color">
+          <span class="punto" [style.background]="color.color"></span>
+          {{ color.nombre }}
+        </mat-chip>
+      </mat-chip-listbox>
+    </div>
+
+    <div class="hero-arte" aria-hidden="true">
+      <div class="anillo anillo-uno"></div>
+      <div class="anillo anillo-dos"></div>
+      <div class="bailarina">✿</div>
+      <div class="chispas">✦ &nbsp; ✧ &nbsp; ✦</div>
+    </div>
+  </header>
+
+  <mat-divider></mat-divider>
+
+  <main class="contenido">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="pie">
+    <span>✦</span>
+    <span>Danza Femenina Juvenil · Nuestro corazón suspira</span>
+    <span>✦</span>
+  </footer>
+</div>

@@ -1,30 +1,37 @@
 <section class="formulario">
-  <h1>{{ pasoId ? 'Editar paso' : 'Nuevo paso' }}</h1>
+  <mat-card class="tarjeta-formulario">
+    <mat-card-header>
+      <mat-card-title>{{ pasoId ? 'Editar paso' : 'Nuevo paso' }}</mat-card-title>
+      <mat-card-subtitle>Repertorio · Departamento de Danza</mat-card-subtitle>
+    </mat-card-header>
 
-  <p class="hint">
-    Pega el código iframe de YouTube (por ejemplo,
-    <code>&lt;iframe src="https://www.youtube.com/embed/ID" ...&gt;&lt;/iframe&gt;</code>).
-    El video no se sube al servidor.
-  </p>
+    <mat-card-content>
+      <p class="hint">
+        Pega el código iframe de YouTube. El video se hospeda en YouTube; en la base de datos
+        solo guardamos el código para reproducirlo.
+      </p>
 
-  <form (ngSubmit)="guardar()">
-    <label>
-      Nombre del paso
-      <input name="nombre" [(ngModel)]="nombre" required />
-    </label>
+      <form (ngSubmit)="guardar()">
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Nombre del paso</mat-label>
+          <input matInput name="nombre" [(ngModel)]="nombre" required />
+        </mat-form-field>
 
-    <label>
-      Código embed
-      <textarea name="embedCode" rows="6" [(ngModel)]="embedCode" required></textarea>
-    </label>
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Código embed de YouTube</mat-label>
+          <textarea matInput name="embedCode" rows="6" [(ngModel)]="embedCode" required></textarea>
+          <mat-hint>Ejemplo: &lt;iframe src="https://www.youtube.com/embed/ID" ...&gt;</mat-hint>
+        </mat-form-field>
 
-    <p *ngIf="error" class="error">{{ error }}</p>
+        <p *ngIf="error" class="error">{{ error }}</p>
 
-    <div class="actions">
-      <button type="submit" class="btn primary" [disabled]="guardando">
-        {{ guardando ? 'Guardando...' : 'Guardar' }}
-      </button>
-      <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
-    </div>
-  </form>
+        <div class="acciones">
+          <button mat-flat-button color="primary" type="submit" [disabled]="guardando">
+            {{ guardando ? 'Guardando...' : 'Guardar paso' }}
+          </button>
+          <button mat-stroked-button type="button" (click)="cancelar()">Cancelar</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </section>

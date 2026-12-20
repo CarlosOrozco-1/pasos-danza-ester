@@ -1,61 +1,116 @@
-.pasos-header {
+.encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.overline {
+  color: var(--mauve);
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--wine-dark);
+  margin: 0.35rem 0 0.5rem;
+}
+
+.intro {
+  font-family: Arial, sans-serif;
+  color: #5c4650;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 55ch;
+}
+
+.estado,
+.vacio,
+.error {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  font-family: Arial, sans-serif;
+}
+
+.vacio {
+  color: var(--mauve);
+}
+.error {
+  color: var(--wine);
 }
 
 .pasos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.4rem;
 }
 
 .paso-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  background: linear-gradient(155deg, #ffffff 0%, #fff7f6 100%) !important;
+  border: 1px solid rgba(161, 13, 39, 0.12);
+  box-shadow: 0 10px 30px rgba(98, 5, 13, 0.09) !important;
+  transform: translateY(0);
+  animation: aparecer 0.55s ease both;
+  animation-delay: calc(var(--indice, 0) * 90ms);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.paso-card h2 {
-  font-size: 1.1rem;
-  margin: 0 0 1rem;
+.paso-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--wine), var(--coral), var(--plum));
 }
 
-.actions {
+.paso-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(98, 5, 13, 0.18) !important;
+}
+
+.cinta {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: var(--rose);
+  font-size: 1.6rem;
+  opacity: 0.75;
+}
+
+mat-card-title {
+  color: var(--wine-dark);
+  font-size: 1.25rem;
+}
+
+mat-card-subtitle {
+  color: var(--mauve);
+  font-family: Arial, sans-serif;
+}
+
+mat-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem !important;
 }
 
-.btn {
-  background: #e5e7eb;
-  border-radius: 6px;
-  color: #111827;
-  display: inline-block;
-  padding: 0.4rem 0.75rem;
-  text-decoration: none;
-}
-
-.btn.primary {
-  background: #2563eb;
-  color: #fff;
-}
-
-.btn.danger {
-  background: #dc2626;
-  border: 0;
-  color: #fff;
-  cursor: pointer;
-}
-
-.error {
-  color: #dc2626;
-}
-
-.empty {
-  color: #6b7280;
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

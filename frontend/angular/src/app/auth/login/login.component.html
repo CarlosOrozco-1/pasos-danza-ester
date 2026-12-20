@@ -1,27 +1,37 @@
 <section class="login">
-  <h1>Acceso de administrador</h1>
+  <mat-card class="tarjeta-login">
+    <div class="adorno">✦</div>
 
-  <form (ngSubmit)="onSubmit()">
-    <label>
-      Usuario
-      <input name="usuario" [(ngModel)]="usuario" autocomplete="username" required />
-    </label>
+    <mat-card-header>
+      <mat-card-title>Acceso de administradora</mat-card-title>
+      <mat-card-subtitle>Solo el equipo de danza puede editar el repertorio</mat-card-subtitle>
+    </mat-card-header>
 
-    <label>
-      Contraseña
-      <input
-        name="contrasena"
-        type="password"
-        [(ngModel)]="contrasena"
-        autocomplete="current-password"
-        required
-      />
-    </label>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Usuario</mat-label>
+          <input matInput name="usuario" [(ngModel)]="usuario" autocomplete="username" required />
+        </mat-form-field>
 
-    <p *ngIf="error" class="error">{{ error }}</p>
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            name="contrasena"
+            type="password"
+            [(ngModel)]="contrasena"
+            autocomplete="current-password"
+            required
+          />
+        </mat-form-field>
 
-    <button type="submit" class="btn primary" [disabled]="cargando">
-      {{ cargando ? 'Ingresando...' : 'Ingresar' }}
-    </button>
-  </form>
+        <p *ngIf="error" class="error">{{ error }}</p>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="cargando">
+          {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </section>

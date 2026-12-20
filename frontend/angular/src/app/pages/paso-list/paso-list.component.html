@@ -1,22 +1,49 @@
 <section class="pasos">
-  <div class="pasos-header">
-    <h1>Pasos de danza</h1>
-    <a *ngIf="authService.esAdmin()" class="btn primary" routerLink="/admin/nuevo">Agregar paso</a>
+  <div class="encabezado">
+    <div>
+      <span class="overline">NUESTRO REPERTORIO</span>
+      <h2>Pasos de danza</h2>
+      <p class="intro">Selecciona un paso para ver el video. Solo las administradoras pueden editar el repertorio.</p>
+    </div>
+
+    <a *ngIf="authService.esAdmin()" mat-flat-button color="primary" routerLink="/admin/nuevo">
+      + Agregar paso
+    </a>
+  </div>
+
+  <div class="estado" *ngIf="cargando">
+    <mat-spinner diameter="36"></mat-spinner>
+    <span>Cargando pasos...</span>
   </div>
 
   <p *ngIf="error" class="error">{{ error }}</p>
-  <p *ngIf="!error && pasos.length === 0" class="empty">Todavía no hay pasos registrados.</p>
+
+  <p *ngIf="!cargando && !error && pasos.length === 0" class="vacio">
+    Todavía no hay pasos registrados.
+  </p>
 
   <div class="pasos-grid">
-    <article class="paso-card" *ngFor="let paso of pasos">
-      <h2>{{ paso.nombre }}</h2>
-      <div class="actions">
-        <a class="btn" [routerLink]="['/video', paso.id]">Ver video</a>
+    <mat-card class="paso-card" *ngFor="let paso of pasos; let i = index" [style.--indice]="i">
+      <div class="cinta" aria-hidden="true">✦</div>
+
+      <mat-card-header>
+        <mat-card-title>{{ paso.nombre }}</mat-card-title>
+        <mat-card-subtitle>Paso {{ i + 1 }} del repertorio</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <mat-chip-set aria-label="Estado del video">
+          <mat-chip>Video disponible</mat-chip>
+        </mat-chip-set>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <a mat-flat-button color="primary" [routerLink]="['/video', paso.id]">Ver video</a>
         <ng-container *ngIf="authService.esAdmin()">
-          <a class="btn" [routerLink]="['/admin/editar', paso.id]">Editar</a>
-          <button type="button" class="btn danger" (click)="eliminar(paso)">Eliminar</button>
+          <a mat-stroked-button [routerLink]="['/admin/editar', paso.id]">Editar</a>
+          <button mat-button color="warn" type="button" (click)="eliminar(paso)">Eliminar</button>
         </ng-container>
-      </div>
-    </article>
+      </mat-card-actions>
+    </mat-card>
   </div>
 </section>

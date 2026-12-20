@@ -1,16 +1,29 @@
-<section class="lightbox">
-  <div class="lightbox-bar">
-    <h1>{{ paso?.nombre || 'Video' }}</h1>
-    <a class="btn" routerLink="/">Cerrar</a>
-  </div>
+<section class="reproductor">
+  <mat-card class="tarjeta-video">
+    <mat-card-header class="cabecera">
+      <div>
+        <span class="overline">REPRODUCIENDO</span>
+        <mat-card-title>{{ paso?.nombre || 'Video' }}</mat-card-title>
+      </div>
+      <a mat-stroked-button routerLink="/">Volver a los pasos</a>
+    </mat-card-header>
 
-  <p *ngIf="error" class="error">{{ error }}</p>
+    <mat-card-content>
+      <div class="estado" *ngIf="cargando">
+        <mat-spinner diameter="40"></mat-spinner>
+        <span>Preparando el video...</span>
+      </div>
 
-  <div class="video-wrapper" *ngIf="videoUrl">
-    <iframe
-      [src]="videoUrl"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
+      <p *ngIf="error" class="error">{{ error }}</p>
+
+      <div class="video-wrapper" *ngIf="videoUrl">
+        <iframe
+          [src]="videoUrl"
+          title="Video del paso de danza"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </mat-card-content>
+  </mat-card>
 </section>
