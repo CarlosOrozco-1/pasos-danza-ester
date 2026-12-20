@@ -14,7 +14,7 @@
     <nav class="navegacion">
       <a mat-button routerLink="/">Pasos</a>
       <a *ngIf="authService.esAdmin()" mat-button routerLink="/admin/nuevo">Nuevo paso</a>
-      <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">Ingresar</a>
+      <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">Ingreso admin</a>
       <button *ngIf="authService.esAdmin()" mat-stroked-button type="button" (click)="onLogout()">
         Salir
       </button>
@@ -29,13 +29,6 @@
         Este es el espacio para compartir los pasos de danza.
         Toca el nombre de un paso para ver su video.
       </p>
-
-      <div class="hero-acciones">
-        <a mat-flat-button color="primary" routerLink="/">Ver los pasos</a>
-        <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">
-          Acceso admin
-        </a>
-      </div>
 
     </div>
 

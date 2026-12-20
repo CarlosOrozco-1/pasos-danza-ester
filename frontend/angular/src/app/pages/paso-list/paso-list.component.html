@@ -6,9 +6,6 @@
       <p class="intro">Toca el nombre de un paso para ver su video.</p>
     </div>
 
-    <a *ngIf="authService.esAdmin()" mat-flat-button color="primary" routerLink="/admin/nuevo">
-      + Agregar paso
-    </a>
   </div>
 
   <div class="estado" *ngIf="cargando">
