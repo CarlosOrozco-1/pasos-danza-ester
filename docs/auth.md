@@ -185,7 +185,7 @@ Dado que el proyecto ya tiene autenticación implementada:
 
 ## 🔗 Enlaces Relacionados
 
-- [AGENTS.md](AGENTS.md) - Guía de desarrollo y estándares de código
-- [README.md](README.md) - Documentación general del proyecto
-- [docs/api/endpoints.md](docs/api/endpoints.md) - Documentación de la API REST
-- [docs/database/diagrama-er.md](docs/database/diagrama-er.md) - Schema de base de datos SQLite
+- [agents.md](../agents.md) - Guía de desarrollo y estándares de código
+- [readme.md](../readme.md) - Documentación general del proyecto
+- [endpoints.md](api/endpoints.md) - Documentación de la API REST
+- [diagrama-er.md](database/diagrama-er.md) - Schema de base de datos SQLite

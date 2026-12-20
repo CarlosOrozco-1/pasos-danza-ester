@@ -177,7 +177,7 @@
    }
    
    // Validar que el paso existe
-   const pasoExistente = db.prepare('SELECT id FROM pasos WHERE id = ?').get(id);
+   const pasoExistente = db.prepare('SELECT id, nombre, embedCode FROM pasos WHERE id = ?').get(id);
    
    if (!pasoExistente) {
      return res.status(404).json({
@@ -196,33 +196,9 @@
    try {
      const now = new Date();
      
-     // Construir query de actualización dinámico
-     let updateQuery = 'UPDATE pasos SET fechaActualizacion = ?';
-     const params = [now];
-     
-     if (nombre) {
-       updateQuery += ', nombre = ?';
-       params.push(nombre);
-     }
-     
-     if (embedCode) {
-       updateQuery += ', embedCode = ?';
-       params.push(embedCode);
-     }
-     
-     updateQuery += ', ? WHERE id = ?';
-     params.push(pasoExistente.id); // Añadimos id al final para el WHERE
-     
-     // Ejecutar con parámetros correctos
-     const stmt = db.prepare(updateQuery);
-     const updateResult = stmt.run(...params, new Date()); // Esto puede causar error, revisar
-     
-     // En realidad mejor usar parámetros simples
-     const simpleStmt = db.prepare(
+     db.prepare(
        'UPDATE pasos SET nombre = COALESCE(?, nombre), embedCode = COALESCE(?, embedCode), fechaActualizacion = ? WHERE id = ?'
-     );
-     
-     const simpleResult = simpleStmt.run(nombre || undefined, embedCode || undefined, now, id);
+     ).run(nombre || null, embedCode || null, now.toISOString(), id);
      
      res.json({
        success: true,
@@ -264,7 +240,7 @@
    }
    
    // Validar que el paso existe
-   const pasoExistente = db.prepare('SELECT id FROM pasos WHERE id = ?').get(id);
+   const pasoExistente = db.prepare('SELECT id, nombre, embedCode FROM pasos WHERE id = ?').get(id);
    
    if (!pasoExistente) {
      return res.status(404).json({

@@ -180,7 +180,7 @@ services:
 
 ```bash
 # Desarrollo: 
-docker-compose up --build
+docker compose up --build
 
 # Producción:
 docker-compose -f docker-compose.prod.yml up --build
@@ -198,7 +198,7 @@ docker-compose -f docker-compose.prod.yml up --build
 
 ### Fase 5: Testing y Validación
 
-1. Probar `docker-compose up --build` en entorno local
+1. Probar `docker compose up --build` en entorno local
 2. Validar todos los endpoints CRUD con Postman/cURL
 3. Probar flujo de login/logout
 4. Verificar persistencia de datos en SQLite
@@ -248,8 +248,8 @@ cd backend && npm install && npm run dev
 cd frontend/angular && npm install && ng serve
 
 # Despliegue Docker
-docker-compose up --build
+docker compose up --build
 
 # Ver logs
-docker-compose logs -f
+docker compose logs -f
 ```

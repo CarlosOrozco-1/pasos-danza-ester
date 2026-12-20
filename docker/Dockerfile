@@ -1,63 +1,34 @@
-# ==================== Multi-stage Docker Build ====================
-# Etapa 1: Build de Angular Frontend
+# ==================== Dockerfile multi-stage ====================
+# Etapa 1: compilar Angular
 FROM node:20-alpine AS frontend-build
-
-# Crear directorio de trabajo
 WORKDIR /app/frontend
-
-# Copiar archivos de package.json y package-lock.json
-COPY frontend/angular/package.json frontend/angular/package-lock.json ./
-
-# Instalar dependencias
+COPY frontend/angular/package*.json ./
 RUN npm install
+COPY frontend/angular/ ./
+RUN npm run build -- --configuration production
 
-# Copiar todo el código fuente
-COPY frontend/angular/src ./src
-COPY frontend/angular/angular.json ./angular.json
-
-# Build de producción de Angular
-# --configuration production por defecto, o 'npm run build'
-RUN npm run build --configuration production
-
-# Etapa 2: Build de Node.js Backend
-FROM node:20-alpine AS backend-build
-
-# Crear directorio de trabajo
+# Etapa 2: preparar backend (better-sqlite3 necesita compiladores)
+FROM node:20-bookworm-slim AS backend-build
 WORKDIR /app/backend
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY backend/package*.json ./
+RUN npm install --omit=dev
+COPY backend/ ./
 
-# Copiar package.json y package-lock.json del backend
-COPY backend/package.json backend/package-lock.json ./
+# Etapa 3: imagen de frontend con Nginx
+FROM nginx:alpine AS frontend
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=frontend-build /app/frontend/dist/pasos-danza-frontend /usr/share/nginx/html
+EXPOSE 80
 
-# Instalar dependencias del backend
-RUN npm install
-
-# Copiar código fuente del backend
-COPY backend/. .
-
-# Etapa 3: Imagen final con ambos componentes
-FROM node:20-alpine AS production
-
-# Crear directorios de trabajo
+# Etapa 4: imagen de backend Node.js
+FROM node:20-bookworm-slim AS backend
 WORKDIR /app
-
-# Crear directorios necesarios
-RUN mkdir -p /app/logs
-
-# Copiar build de Angular desde la etapa de build
-COPY --from=frontend-build /app/frontend/dist ./frontend/dist
-
-# Copiar aplicación backend desde la etapa de build
-COPY --from=backend-build /app/backend ./backend
-
-# Exponer puertos
-# - Puerto 3000: API REST Node.js/Express
-# - Puerto 80: Servir archivos estáticos de Angular (servido por Node)
-EXPOSE 3000 80
-
-# Variables de entorno por defecte
-ENV NODE_ENV=production
-ENV PORT=3000
-
-# Comando para iniciar la aplicación
-# El backend sirve la API y también sirve los archivos estáticos de Angular
-CMD ["node", "backend/server.js"]
+RUN mkdir -p /data
+COPY --from=backend-build /app/backend ./
+ENV NODE_ENV=production \
+    PORT=3000 \
+    DATABASE_PATH=/data/sqlite.db
+EXPOSE 3000
+CMD ["node", "server.js"]

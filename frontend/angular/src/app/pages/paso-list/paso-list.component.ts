@@ -1,41 +1,44 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subscription } from 'rxjs';
-import { PasosService } from '../../services/pasos.service';
+import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
 import { Paso } from '../../models/paso.model';
-import { LightboxComponent } from '../lightbox/lightbox.component';
+import { AuthService } from '../../services/auth.service';
+import { PasosService } from '../../services/pasos.service';
 
 @Component({
   selector: 'app-paso-list',
   standalone: true,
-  imports: [CommonModule, LightboxComponent],
+  imports: [CommonModule, RouterLink],
   templateUrl: './paso-list.component.html',
-  styleUrl: './paso-list.component.css'
+  styleUrls: ['./paso-list.component.css']
 })
-export class PasoListComponent implements OnInit, OnDestroy {
+export class PasoListComponent implements OnInit {
   pasos: Paso[] = [];
-  private subscription: Subscription;
+  error = '';
 
-  constructor(private pasosService: PasosService) {}
+  constructor(private pasosService: PasosService, public authService: AuthService) {}
 
   ngOnInit(): void {
     this.cargarPasos();
   }
 
   cargarPasos(): void {
-    this.subscription = this.pasosService.getPasos().subscribe({
-      next: (pasos) => {
-        this.pasos = pasos;
-      },
-      error: (error) => {
-        console.error('Error al cargar pasos:', error);
-      }
+    this.error = '';
+    this.pasosService.getPasos().subscribe({
+      next: pasos => (this.pasos = pasos),
+      error: () => (this.error = 'No se pudieron cargar los pasos.')
     });
   }
 
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
+  eliminar(paso: Paso): void {
+    if (!confirm(`¿Eliminar el paso "${paso.nombre}"?`)) {
+      return;
     }
+
+    this.pasosService.eliminarPaso(paso.id).subscribe({
+      next: () => this.cargarPasos(),
+      error: () => (this.error = 'No se pudo eliminar el paso.')
+    });
   }
 }

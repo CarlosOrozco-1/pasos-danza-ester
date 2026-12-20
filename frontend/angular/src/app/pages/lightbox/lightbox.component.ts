@@ -1,64 +1,59 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subscription } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
-import { PasosService } from '../../services/pasos.service';
+import { Component, OnInit } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+
 import { Paso } from '../../models/paso.model';
+import { PasosService } from '../../services/pasos.service';
 
 @Component({
   selector: 'app-lightbox',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './lightbox.component.html',
   styleUrls: ['./lightbox.component.css']
 })
-export class LightboxComponent implements OnInit, OnDestroy {
+export class LightboxComponent implements OnInit {
   paso: Paso | null = null;
-  videoId: string = '';
-  private subscription: Subscription;
+  videoUrl: SafeResourceUrl | null = null;
+  error = '';
 
   constructor(
     private route: ActivatedRoute,
-    private pasosService: PasosService
+    private pasosService: PasosService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit(): void {
-    const pasoId = Number(this.route.snapshot.paramMap.get('id'));
-    this.cargarPaso(pasoId);
-  }
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!id) {
+      this.error = 'Paso no válido.';
+      return;
+    }
 
-  cargarPaso(id: number): void {
-    this.subscription = this.pasosService.getPasoById(id).subscribe({
-      next: (paso) => {
+    this.pasosService.getPasoById(id).subscribe({
+      next: paso => {
         this.paso = paso;
-        if (paso && paso.embedCode) {
-          this.extraerVideoId(paso.embedCode);
+        if (paso) {
+          const url = this.extraerUrl(paso.embedCode);
+          this.videoUrl = url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
+          if (!url) {
+            this.error = 'El paso no tiene un video válido.';
+          }
         }
       },
-      error: (error) => {
-        console.error('Error al cargar paso:', error);
-      }
+      error: () => (this.error = 'No se pudo cargar el video.')
     });
   }
 
-  private extraerVideoId(embedCode: string): void {
-    // Extraer el video ID del código iframe de YouTube
-    const match = embedCode.match(/embed\/([^\/?]+)/);
-    if (match) {
-      this.videoId = match[1];
-    } else {
-      // Intentar con el atributo data-video-id si existe
-      this.videoId = embedCode.match /data-video-id="([^"]+)"/)?.[1] || '';
+  private extraerUrl(embedCode: string): string {
+    const src = embedCode.match(/src=["']([^"']+)["']/i);
+    if (src) {
+      return src[1];
     }
-  }
-
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
+    if (/^https?:\/\//i.test(embedCode.trim())) {
+      return embedCode.trim();
     }
-  }
-
-  cerrarLightbox(): void {
-    // Este método será llamado desde el template
+    return '';
   }
 }

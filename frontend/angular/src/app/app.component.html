@@ -1,23 +1,14 @@
-<!-- Header -->
-<mat-toolbar color="primary">
-  <span>IGlesia de Cristo Restauración Familiar</span>
-  <span class="spacer"></span>
-  
-  <!-- Información de usuario -->
-  <mat-icon>person</mat-icon>
-  <span *ngIf="isAdmin; else publico">
-    <strong>{{ userName }}</strong>
-  </span>
-  <ng-template #publico>
-    <span>Modo: Público</span>
-  </ng-template>
-  
-  <button mat-icon-button (click)="onLogout()" *ngIf="isAdmin">
-    <mat-icon>logout</mat-icon>
-  </button>
-</mat-toolbar>
+<header class="app-header">
+  <a class="brand" routerLink="/">Pasos de Danza</a>
 
-<!-- Contenido principal -->
-<div class="container">
+  <nav>
+    <a routerLink="/">Pasos</a>
+    <a *ngIf="authService.esAdmin()" routerLink="/admin/nuevo">Nuevo paso</a>
+    <a *ngIf="!authService.esAdmin()" routerLink="/login">Ingresar</a>
+    <button *ngIf="authService.esAdmin()" type="button" (click)="onLogout()">Salir</button>
+  </nav>
+</header>
+
+<main class="app-main">
   <router-outlet></router-outlet>
-</div>
+</main>

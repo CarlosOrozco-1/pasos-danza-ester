@@ -63,26 +63,34 @@ El proyecto ha sido reestructurado en 4 carpetas principales:
 cd /ruta/al/proyecto
 
 # Levantar todos los servicios (backend + frontend + nginx)
-docker-compose up --build
+docker compose up --build
 
 # La aplicación estará disponible en:
 # - Frontend: http://localhost:8080
 # - API Backend: http://localhost:3000/api/v1
-# - Health check: http://localhost:3000/health
+# - API a través del frontend: http://localhost:8080/api/v1/pasos
 ```
 
+> Si el puerto 8080 ya está ocupado, usa otra puerta sin editar archivos:
+> `FRONTEND_PORT=8082 docker compose up --build`
+>
+> También puedes ejecutar Compose desde `docker/` (`cd docker && docker compose up --build`);
+> ambos archivos usan el mismo `docker/Dockerfile` y la ruta del contexto ya está corregida.
+
 ### Puertos Asignados
-- **8080**: Servidor Nginx sirviendo la aplicación Angular
+- **8080** (o `FRONTEND_PORT`): Nginx sirviendo la aplicación Angular
 - **3000**: API REST Node.js/Express
+
+La base de datos SQLite se guarda en el volumen `pasos_data` (`/data/sqlite.db`), por lo que sobrevive a `docker compose down`.
 
 ### Detener los servicios
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Ver logs
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 ## Flujo de Trabajo
@@ -124,29 +132,38 @@ docker-compose logs -f
 │
 ├── frontend/             # Aplicación Angular
 │   └── angular/
-│       ├── src/app/      # Componentes y servicios Angular
-│       │   ├── core/     # Servicios + AuthGuard
-│       │   ├── pages/    # Páginas (list, form, lightbox, login)
-│       │   ├── shared/   # Material UI module
+│       ├── src/app/      # Componentes standalone
+│       │   ├── auth/     # Login
+│       │   ├── guards/   # AuthGuard
+│       │   ├── pages/    # Páginas (list, form, lightbox)
 │       │   ├── models/   # Interfaces TypeScript
-│       │   └── services/ # HTTP services
+│       │   └── services/ # Servicios HTTP
+│       ├── tsconfig.json # Configuración TypeScript
 │       ├── angular.json  # Configuración Angular CLI
 │       └── package.json  # Dependencias Angular
 │
+├── docker-compose.yml    # Orquestación (ejecutar desde la raíz)
+│
 ├── docker/               # Despliegue Docker
 │   ├── Dockerfile        # Multi-stage build (Angular + Node)
-│   └── docker-compose.yml # Orquestación de servicios
+│   ├── docker-compose.yml # Orquestación alternativa (desde docker/)
+│   └── nginx.conf        # Proxy API + fallback SPA
 │
 ├── docs/                 # Documentación organizada
-│   ├── database/         # Diagramas ER y schema SQL
-│   │   ├── diagrama-er.md
-│   │   └── schema-sqlite.sql
+│   ├── database/         # Diagrama ER
+│   │   └── diagrama-er.md
 │   ├── diagrams/         # Diagramas de caso de uso
 │   │   └── caso-uso.md
-│   └── api/              # Documentación de endpoints
-│       └── endpoints.md
+│   ├── api/              # Documentación de endpoints
+│   │   └── endpoints.md
+│   ├── architecture.md
+│   ├── auth.md
+│   ├── changelog.md
+│   ├── firebase-implementation.md
+│   ├── firebase-setup.md
+│   └── git-branches.md
 │
-└── README.md            # Esta documentación
+└── readme.md            # Esta documentación
 ```
 
 ## Seguridad Implementada
@@ -197,13 +214,13 @@ Los datos persisten en el archivo `backend/sqlite.db` y sobreviven entre reinici
 
 ```bash
 # Iniciar proyecto (desarrollo y producción)
-docker-compose up --build
+docker compose up --build
 
 # Detener proyecto
-docker-compose down
+docker compose down
 
 # Ver logs en tiempo real
-docker-compose logs -f
+docker compose logs -f
 
 # Reiniciar solo el backend
 docker-compose restart backend
@@ -217,14 +234,14 @@ docker-compose exec frontend sh
 
 ## Documentación Disponible
 
-- **AGENTS.md** - Guía de desarrollo y estándares de código
-- **CHANGELOG.md** - Historial de versiones y cambios
+- **agents.md** - Guía de desarrollo y estándares de código
+- **changelog.md** - Historial de versiones y cambios
 - **docs/** - Documentación detallada (database, diagrams, api)
-- **PHASES_SUMMARY.md** - Resumen de fases de reestructuración
+- **phases_summary.md** - Resumen de fases de reestructuración
 
 ## Próximos Pasos
 
-1. Probar el despliegue con `docker-compose up --build`
+1. Probar el despliegue con `docker compose up --build`
 2. Validar el flujo CRUD completo
 3. Personalizar credenciales admin en `.env`
 4. Implementar HTTPS para producción

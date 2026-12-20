@@ -1,40 +1,32 @@
-# ==================== Docker Compose para Pasos de Danza ====================
-version: '3.8'
-
+# ==================== Docker Compose (ejecutar desde esta carpeta) ====================
 services:
-
-  # Servicio Backend (Node.js + Express + SQLite)
   backend:
     build:
-      context: ./backend
-      dockerfile: ../docker/Dockerfile
-    # Puerto del API REST
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_PATH: /data/sqlite.db
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-pasos2026}
+    volumes:
+      - pasos_data:/data
     ports:
       - "3000:3000"
-    # Volúmenes para desarrollo (sincronizar código fuente)
-    volumes:
-      - ./backend:/app/backend:cached
-      - ./logs:/app/logs:cached
-    environment:
-      - NODE_ENV=development
-      - DATABASE_PATH=/app/backend/sqlite.db
     restart: unless-stopped
 
-  # Servicio Nginx para servir Angular en producción (opcional)
-  nginx:
-    image: nginx:alpine
-    # Volumen con el build de Angular
-    volumes:
-      - ./frontend/angular/dist:/usr/share/nginx/html:ro
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: frontend
     ports:
-      - "8080:80"
+      - "${FRONTEND_PORT:-8080}:80"
     depends_on:
       - backend
     restart: unless-stopped
 
-# Notas de despliegue:
-# 1. Para levantar todos los servicios: docker-compose up --build
-# 2. Para detener: docker-compose down
-# 3. Para ver logs: docker-compose logs -f
-# 4. La base de datos SQLite persiste en ./backend/sqlite.db
-# 5. Los logs persisten en ./logs/
+volumes:
+  pasos_data:

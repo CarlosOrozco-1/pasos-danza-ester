@@ -1,4 +1,4 @@
-# 🛠️ AGENTS.md - Guía de Desarrollo
+# 🛠️ agents.md - Guía de Desarrollo
 
 Instrucciones para trabajar con los archivos reestructurados de Pasos de Danza (Angular + Node.js + SQLite + Docker).
 
@@ -22,7 +22,7 @@ El proyecto se encuentra en 4 carpetas principales:
 - ✅ **Nunca agregar rutas** nuevas en Angular sin registrar en `app.module.ts` y `app.routes`
 - ✅ **Siempre** usar los endpoints `/api/v1/pasos` y `/api/v1/auth/*` en lugar de acceder a la base de datos directamente
 - ✅ **Consultar** `docs/api/endpoints.md` antes de crear nuevos endpoints
-- ✅ **Probar** con `docker-compose up --build` después de cualquier cambio significativo
+- ✅ **Probar** con `docker compose up --build` después de cualquier cambio significativo
 
 ---
 
@@ -33,6 +33,11 @@ El proyecto se encuentra en 4 carpetas principales:
 - **Ejemplos correctos:** `api-endpoints.md`, `caso-uso.md`, `diagrama-er.md`, `auth.guard.ts`
 - **Ejemplos incorrectos:** `API-Endpoints.md`, `Caso-Uso.md`, `Diagrama-ER.md`
 
+> ⚠️ Este repositorio debe configurarse con `git config core.ignorecase false`.
+> Con `core.ignorecase=true`, un renombrado de `ARCHIVO.md` a `archivo.md` solo cambia
+> el índice de Git y el archivo sigue apareciendo en mayúsculas en el sistema de archivos.
+> Si eso ocurre, renombra primero a un nombre temporal y luego al nombre en minúsculas.
+
 ### Cuándo Usar Mayúsculas
 Solo cuando sea técnicamente necesario:
 
@@ -42,7 +47,7 @@ Solo cuando sea técnicamente necesario:
 
 2. **Emojis en títulos**
    - Los emojos están permitidos y fomentados para mejorar la lectura
-   - Ejemplo: `# 🛠️ AGENTS.md - Guía de Desarrollo`
+   - Ejemplo: `# 🛠️ agents.md - Guía de Desarrollo`
 
 3. **Acrónimos técnicos reconocidos**
    - Mayúsculas para abreviaturas conocidas por la comunidad
@@ -278,7 +283,7 @@ Solo cuando sea técnicamente necesario:
 - [ ] Manejo de errores con try/catch o RxJS operators
 - [ ] Sin lógica en HTML templates (usar services)
 - [ ] Usar environment variables para URLs API
-- [ ] Probado con `ng test` y `docker-compose up`
+- [ ] Probado con `ng test` y `docker compose up`
 - [ ] Sin variables globales innecesarias (window, etc)
 - [ ] HTML escapado cuando se inserta contenido dinámico
 - [ ] Commit con descripción clara
@@ -414,7 +419,7 @@ Solo cuando sea técnicamente necesario:
 - [ ] Errores manejados con mensajes apropiados
 - [ ] Puerto configurado vía .env / process.env
 - [ ] `module.exports = app` al final del archivo
-- [ ] Probado con `npm run dev` y `docker-compose up`
+- [ ] Probado con `npm run dev` y `docker compose up`
 - [ ] Helmet, CORS y morgan configurados
 - [ ] No hay SQL string concatenation
 - [ ] Documentado en docs/api/endpoints.md si es nuevo endpoint
@@ -434,9 +439,9 @@ Solo cuando sea técnicamente necesario:
 
 #### ✅ DO - Lo que deberías hacer
 
-1. **Usar docker-compose up --build para desarrollo**
+1. **Usar docker compose up --build para desarrollo**
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
    Esto levantará:
    - Backend Node.js en puerto 3000
@@ -460,8 +465,8 @@ Solo cuando sea técnicamente necesario:
 
 4. **Reconstruir después de cambios mayores**
    ```bash
-   docker-compose down
-   docker-compose up --build  # rebuilds imágenes modificadas
+   docker compose down
+   docker compose up --build  # rebuilds imágenes modificadas
    ```
 
 5. **Revisar puertos conflictivos**
@@ -481,9 +486,9 @@ Solo cuando sea técnicamente necesario:
 
 7. **Revisar logs regularmente**
    ```bash
-   docker-compose logs -f    # ver todos los logs
-   docker-compose logs -f backend  # solo backend
-   docker-compose logs -f frontend   # solo frontend
+   docker compose logs -f    # ver todos los logs
+   docker compose logs -f backend  # solo backend
+   docker compose logs -f frontend   # solo frontend
    ```
 
 #### ❌ DON'T - Evita hacer esto
@@ -507,7 +512,7 @@ Solo cuando sea técnicamente necesario:
 
 3. **No olvides detener contenedores antes de cambios mayores**
    ```bash
-   docker-compose down  # detener y limpiar
+   docker compose down  # detener y limpiar
    ```
 
 4. **No uses `latest` tags en producción**
@@ -520,12 +525,12 @@ Solo cuando sea técnicamente necesario:
 
 ### Checklist para Docker
 
-- [ ] `docker-compose up --build` levanta todos los servicios
+- [ ] `docker compose up --build` levanta todos los servicios
 - [ ] Accede a http://localhost:8080 (frontend)
 - [ ] Accede a http://localhost:3000/api/v1/pasos (API)
 - [ ] Los volúmenes de desarrollo sincronizan cambios
 - [ ] sqlite.db persiste entre reinicios
-- [ ] No hay contenedores huérfanos (`docker-compose down`)
+- [ ] No hay contenedores huérfanos (`docker compose down`)
 - [ ] Puertos 3000 y 8080 son libres en el host
 - [ ] .env variables are passed correctly to containers
 
@@ -611,16 +616,16 @@ Dado que el frontend es ahora Angular, los archivos HTML tradicionales han sido 
    - [ ] `.env` no modificado (o creado si es nuevo)
 
 3. **Docker**:
-   - [ ] `docker-compose up --build` funciona
+   - [ ] `docker compose up --build` funciona
    - [ ] Frontend accesible en 8080
    - [ ] API accesible en 3000
    - [ ] Sin contenedores huérfanos
 
 4. **Documentación**:
-   - [ ] AGENTS.md coherente con cambios
-   - [ ] README.md actualizado si es necesario
+   - [ ] agents.md coherente con cambios
+   - [ ] readme.md actualizado si es necesario
    - [ ] endpoints.md actualizado si hay nuevos endpoints
-   - [ ] CHANGELOG.md actualizado con versión
+   - [ ] changelog.md actualizado con versión
 
 ---
 
@@ -636,9 +641,9 @@ El proyecto usa estrategia de ramas:
 
 1. Crear rama desde `desa`: `git checkout -b nueva-caracteristica desa`
 2. Realizar cambios y commits
-3. Probar con `docker-compose up --build`
+3. Probar con `docker compose up --build`
 4. Hacer merge a `pro` cuando esté funcional
-5. Desplegar con `docker-compose up -d` en el servidor
+5. Desplegar con `docker compose up -d` en el servidor
 
 ---
 

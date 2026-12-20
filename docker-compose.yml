@@ -1,0 +1,32 @@
+# ==================== Docker Compose (ejecutar desde la raíz del proyecto) ====================
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_PATH: /data/sqlite.db
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-pasos2026}
+    volumes:
+      - pasos_data:/data
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pasos_data:

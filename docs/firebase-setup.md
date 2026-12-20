@@ -23,7 +23,7 @@ Despliegue:   Docker + Docker Compose
 
 ```bash
 # Desde la raíz del proyecto
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Puertos Asignados
@@ -42,15 +42,15 @@ docker-compose up --build
 ### Detener los servicios
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Ver logs
 
 ```bash
-docker-compose logs -f    # Todos los servicios
-docker-compose logs -f backend    # Solo backend
-docker-compose logs -f frontend   # Solo frontend
+docker compose logs -f    # Todos los servicios
+docker compose logs -f backend    # Solo backend
+docker compose logs -f frontend   # Solo frontend
 ```
 
 ---
@@ -77,7 +77,7 @@ docker-compose logs -f frontend   # Solo frontend
 │   ├── diagrams/     # Casos de uso
 │   └── api/         # Endpoints REST
 │
-└── README.md         # Esta documentación
+└── readme.md         # Esta documentación
 ```
 
 ---
@@ -178,8 +178,8 @@ ng serve      # Acceso en http://localhost:4200
 
 ## 📚 Documentación Relacionada
 
-- [AGENTS.md](AGENTS.md) - Guía de desarrollo y estándares
-- [README.md](README.md) - Documentación general
-- [docs/api/endpoints.md](docs/api/endpoints.md) - Referencia detallada de endpoints
-- [docs/database/diagrama-er.md](docs/database/diagrama-er.md) - Schema de base de datos
-- [docs/diagrams/caso-uso.md](docs/diagrams/caso-uso.md) - Diagramas de casos de uso
+- [agents.md](../agents.md) - Guía de desarrollo y estándares
+- [readme.md](../readme.md) - Documentación general
+- [endpoints.md](api/endpoints.md) - Referencia detallada de endpoints
+- [diagrama-er.md](database/diagrama-er.md) - Schema de base de datos
+- [caso-uso.md](diagrams/caso-uso.md) - Diagramas de casos de uso

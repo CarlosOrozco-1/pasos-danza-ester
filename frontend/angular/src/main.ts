@@ -1,13 +1,10 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { AppComponent } from './app/app.component';
-import { provideRouter } from '@angular/router';
-import { routes } from './app/app.routes';
 import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient()
-  ]
-}).then(() => console.log('🚀 Aplicación Angular bootstrapada'))
-  .catch(err => console.error('❌ Error al bootstrapa la aplicación:', err));
+  providers: [provideRouter(routes), provideHttpClient()]
+}).catch(err => console.error('Error al iniciar la aplicación:', err));

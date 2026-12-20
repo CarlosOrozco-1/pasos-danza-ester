@@ -1,23 +1,63 @@
-.form-card {
-  max-width: 500px;
-  padding: 24px;
+.formulario {
+  max-width: 720px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.hint {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 0.75rem 1rem;
+  color: #1e3a8a;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  padding: 0.6rem;
   width: 100%;
+  box-sizing: border-box;
 }
 
-.full-width {
-  width: 100%;
+.actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
-.mat-form-field {
-  width: 100%;
-  margin-bottom: 16px;
+.btn {
+  background: #e5e7eb;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
 }
 
-.mat-toolbar {
-  background: linear-gradient(135deg, #D4845C, #E8956E);
-  color: white;
+.btn.primary {
+  background: #2563eb;
+  color: #fff;
 }
 
-.mat-title {
-  color: white;
+.btn:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  color: #dc2626;
 }

@@ -1,72 +1,91 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment';
-import { Observable } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
-import { behaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, map, tap } from 'rxjs';
 
-export interface User {
+import { environment } from '../../environments/environment';
+
+export interface Usuario {
   id: number;
   nombre: string;
   role: 'admin' | 'publico';
   isLoggedIn: boolean;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AuthService {
+export interface Credenciales {
+  usuario: string;
+  contrasena: string;
+}
 
-  private userSubject = new behaviorSubject<User | null>(null);
+const USER_KEY = 'pasos_danza_user';
+const CRED_KEY = 'pasos_danza_cred';
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private userSubject = new BehaviorSubject<Usuario | null>(null);
   public user$ = this.userSubject.asObservable();
 
   private apiUrl = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) {
-    // Verificar si hay sesión activa en localStorage al iniciar
-    const storedUser = localStorage.getItem('pasos_danza_user');
-    if (storedUser) {
-      this.userSubject.next(JSON.parse(storedUser));
+    try {
+      const stored = localStorage.getItem(USER_KEY);
+      if (stored) {
+        this.userSubject.next(JSON.parse(stored) as Usuario);
+      }
+    } catch (error) {
+      console.error('No se pudo leer la sesión guardada:', error);
+      localStorage.removeItem(USER_KEY);
     }
   }
 
-  // Obtener usuario actual
-  getUsuarioActual(): User | null {
+  getUsuarioActual(): Usuario | null {
     return this.userSubject.value;
   }
 
-  // Verificar si es admin
   esAdmin(): boolean {
-    const usuario = this.userSubject.value;
-    return usuario?.role === 'admin';
+    return this.userSubject.value?.role === 'admin';
   }
 
-  // Login de administrador
+  credenciales(): Credenciales {
+    try {
+      const stored = localStorage.getItem(CRED_KEY);
+      if (stored) {
+        return JSON.parse(stored) as Credenciales;
+      }
+    } catch (error) {
+      console.error('No se pudieron leer las credenciales:', error);
+    }
+    return { usuario: '', contrasena: '' };
+  }
+
   login(usuario: string, contrasena: string): Observable<boolean> {
-    return this.http.post<{ success: boolean; token: string; usuario: User }>(
-      `${this.apiUrl}/login`,
-      { usuario, contrasena }
-    ).pipe(
-      tap(response => {
-        if (response.success && response.token) {
-          // Guardar usuario y token en localStorage para persistencia
-          const userData = {
-            id: response.usuario.id,
-            nombre: response.usuario.nombre,
-            role: response.usuario.role,
-            isLoggedIn: true
-          };
-          this.userSubject.next(userData);
-          localStorage.setItem('pasos_danza_user', JSON.stringify(userData));
-        }
-      }),
-      map(response => response.success || false)
-    );
+    return this.http
+      .post<{ success: boolean; usuario: Usuario }>(`${this.apiUrl}/login`, {
+        usuario,
+        contrasena
+      })
+      .pipe(
+        tap(response => {
+          if (response.success && response.usuario) {
+            const user: Usuario = {
+              id: response.usuario.id,
+              nombre: response.usuario.nombre,
+              role: 'admin',
+              isLoggedIn: true
+            };
+            this.userSubject.next(user);
+            localStorage.setItem(USER_KEY, JSON.stringify(user));
+            localStorage.setItem(CRED_KEY, JSON.stringify({ usuario, contrasena }));
+          }
+        }),
+        map(response => response.success)
+      );
   }
 
-  // Cerrar sesión
   logout(): void {
+    this.http.post(`${this.apiUrl}/logout`, {}).subscribe();
     this.userSubject.next(null);
-    localStorage.removeItem('pasos_danza_user');
+    localStorage.removeItem(USER_KEY);
+    localStorage.removeItem(CRED_KEY);
   }
 }

@@ -253,10 +253,10 @@ En esta versión:
 
 ## 📝 Archivos Relacionados
 
-- [AUTH.md](AUTH.md) - Detalles de autenticación
-- [FIREBASE_SETUP.md](FIREBASE_SETUP.md) - Configuración Firebase
-- [AGENTS.md](../AGENTS.md) - Guía de desarrollo
-- [GIT_BRANCHES.md](GIT_BRANCHES.md) - Estrategia de ramas
+- [auth.md](auth.md) - Detalles de autenticación
+- [firebase-setup.md](firebase-setup.md) - Configuración Firebase
+- [agents.md](../agents.md) - Guía de desarrollo
+- [git-branches.md](git-branches.md) - Estrategia de ramas
 
 ---
 
