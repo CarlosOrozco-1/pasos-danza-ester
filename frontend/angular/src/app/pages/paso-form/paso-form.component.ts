@@ -67,7 +67,7 @@ export class PasoFormComponent implements OnInit {
       : this.pasosService.crearPaso(datos);
 
     peticion.subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => this.router.navigate(['/pasos']),
       error: () => {
         this.guardando = false;
         this.error = 'No se pudo guardar el paso. Revisa las credenciales de administrador.';
@@ -76,6 +76,6 @@ export class PasoFormComponent implements OnInit {
   }
 
   cancelar(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/pasos']);
   }
 }

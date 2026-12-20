@@ -44,7 +44,7 @@ export class LoginComponent {
       next: success => {
         this.cargando = false;
         if (success) {
-          this.router.navigate(['/']);
+          this.router.navigate(['/pasos']);
         } else {
           this.error = 'Credenciales incorrectas.';
         }

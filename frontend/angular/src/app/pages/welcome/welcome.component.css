@@ -1,0 +1,149 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 5rem);
+}
+
+.etiqueta {
+  display: inline-block;
+  color: var(--wine);
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  color: var(--wine-dark);
+  text-shadow: 0 2px 18px rgba(240, 203, 196, 0.5);
+}
+
+.hero h1 em {
+  color: var(--coral);
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 46ch;
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4a3540;
+}
+
+.versiculo {
+  margin: 1.8rem 0 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 4px solid var(--coral);
+  border-radius: 0 12px 12px 0;
+  background: rgba(240, 203, 196, 0.28);
+}
+
+.versiculo p {
+  margin: 0;
+  color: var(--wine-dark);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.versiculo cite {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--mauve);
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+}
+
+.hero-arte {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
+
+.anillo {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(169, 79, 99, 0.22);
+}
+
+.anillo-uno {
+  width: 280px;
+  height: 280px;
+  animation: latir 6s ease-in-out infinite;
+}
+
+.anillo-dos {
+  width: 210px;
+  height: 210px;
+  border-color: rgba(91, 90, 140, 0.22);
+  animation: latir 6s ease-in-out infinite reverse;
+}
+
+@keyframes latir {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.flor {
+  font-size: 8rem;
+  color: var(--wine);
+  text-shadow: 0 10px 30px rgba(169, 79, 99, 0.3);
+  animation: balancear 5s ease-in-out infinite;
+}
+
+@keyframes balancear {
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-12px);
+  }
+}
+
+.chispas {
+  position: absolute;
+  bottom: 5px;
+  color: var(--plum);
+  letter-spacing: 0.5em;
+  animation: parpadeo 3s ease-in-out infinite;
+}
+
+@keyframes parpadeo {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-arte {
+    min-height: 220px;
+  }
+  .flor {
+    font-size: 5rem;
+  }
+}

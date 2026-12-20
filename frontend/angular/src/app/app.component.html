@@ -12,7 +12,8 @@
     <span class="espaciador"></span>
 
     <nav class="navegacion">
-      <a mat-button routerLink="/">Pasos</a>
+      <a mat-button routerLink="/">Inicio</a>
+      <a mat-button routerLink="/pasos">Pasos</a>
       <a *ngIf="authService.esAdmin()" mat-button routerLink="/admin/nuevo">Nuevo paso</a>
       <a *ngIf="!authService.esAdmin()" mat-stroked-button routerLink="/login">Ingreso admin</a>
       <button *ngIf="authService.esAdmin()" mat-stroked-button type="button" (click)="onLogout()">
@@ -20,25 +21,6 @@
       </button>
     </nav>
   </mat-toolbar>
-
-  <header class="hero">
-    <div class="hero-contenido">
-      <span class="etiqueta">BIENVENIDA</span>
-      <h1>Nuestros <em>pasos de danza</em></h1>
-      <p>
-        Este es el espacio para compartir los pasos de danza.
-        Toca el nombre de un paso para ver su video.
-      </p>
-
-    </div>
-
-    <div class="hero-arte" aria-hidden="true">
-      <div class="anillo anillo-uno"></div>
-      <div class="anillo anillo-dos"></div>
-      <div class="bailarina">✿</div>
-      <div class="chispas">✦ &nbsp; ✧ &nbsp; ✦</div>
-    </div>
-  </header>
 
   <mat-divider></mat-divider>
 
