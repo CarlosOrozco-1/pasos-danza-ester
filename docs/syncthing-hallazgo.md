@@ -101,6 +101,30 @@ Crear `/mnt/Data_CO/Proyectos/.stignore` con:
 
 También es recomendable pausar Syncthing en uno de los nodos mientras se trabaja con Git, para evitar que dos dispositivos modifiquen el índice al mismo tiempo.
 
+## Confirmación en vivo (2026-12-20)
+
+Después de commitear el módulo de bienvenida (`9f0763e`), el archivo
+`frontend/angular/src/app/pages/welcome/welcome.component.html` fue modificado
+nuevamente en el working tree sin intervención manual:
+
+```diff
+- <span class="etiqueta">BIENVENIDA</span>
++ <span class="etiqueta">BIENVENIDAS</span>
+
+- Este es el espacio para compartir los pasos de danza. Aquí guardamos el
+- repertorio que bailamos juntas y los videos que nos inspiran.
++ Un espacio para compartir los pasos de danza.
+```
+
+`git status` lo mostró como ` M` justo después del commit. Se restauró con:
+
+```bash
+git checkout -- frontend/angular/src/app/pages/welcome/welcome.component.html
+```
+
+Esto confirma que Syncthing está escribiendo cambios en el repo mientras se trabaja.
+Por eso es importante hacer commits frecuentes y descriptivos: cada cambioquedó registrado en `desa` y se pudo recuperar desde Git.
+
 ## Estado actual
 
 Los archivos fueron restaurados desde Git y commits posteriores dejaron el historial en `desa`. `comandos-rapidos.md` quedó sin versionar a la espera de decidir si se elimina o se integra.
