@@ -36,10 +36,20 @@ El proyecto ha sido reestructurado en 4 carpetas principales:
 
 ### Para Administradores
 - ➕ **Agregar** nuevos pasos mediante modal (protegido)
+  - Ingresan: **nombre del paso** + **código embed de YouTube**
+  - El video se hospeda en YouTube, solo se guarda el código iframe
 - ✏️ **Editar** pasos existentes (protegido)
+  - Modificar nombre y/o código embed del YouTube
 - 🗑️ **Eliminar** pasos con confirmación (protegido)
 - 🔐 **Autenticación segura** con login admin
 - 📊 Panel de control administrativo
+- 📺 **Videos**: Almacenados en YouTube, códigos embed en la BD SQLite
+
+### Para Usuario Público
+- ✅ Ver lista de pasos de danza
+- ✅ Reproduir videos en lightbox (YouTube embed)
+- ❌ No pueden agregar/editar/eliminar pasos
+- ❌ No pueden subir videos al sistema
 
 ## Despliegue con Docker
 
