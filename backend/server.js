@@ -331,6 +331,10 @@
    });
  });
  
+ // --- Favicon (para evitar error 401 en consola) ---
+ app.get('/favicon.ico', (req, res) => {
+   res.status(204).end();
+ });
  /// --- Ruta 404 ---
  app.use((req, res) => {
    res.status(404).json({

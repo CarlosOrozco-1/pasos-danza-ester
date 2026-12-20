@@ -26,6 +26,41 @@ El proyecto se encuentra en 4 carpetas principales:
 
 ---
 
+## 📛 Convención de Nombres de Archivos y Mayúsculas
+
+### Regla General
+- **Usar minúsculas** para nombres de archivos `.md`, `.json`, `.js`, etc.
+- **Ejemplos correctos:** `api-endpoints.md`, `caso-uso.md`, `diagrama-er.md`, `auth.guard.ts`
+- **Ejemplos incorrectos:** `API-Endpoints.md`, `Caso-Uso.md`, `Diagrama-ER.md`
+
+### Cuándo Usar Mayúsculas
+Solo cuando sea técnicamente necesario:
+
+1. **Títulos de sección en Markdown**
+   - Los encabezados (`##`, `###`) pueden comenzar con mayúscula por convención
+   - Ejemplo: `## Estructura del Proyecto` , `### Reglas de Oro`
+
+2. **Emojis en títulos**
+   - Los emojos están permitidos y fomentados para mejorar la lectura
+   - Ejemplo: `# 🛠️ AGENTS.md - Guía de Desarrollo`
+
+3. **Acrónimos técnicos reconocidos**
+   - Mayúsculas para abreviaturas conocidas por la comunidad
+   - Ejemplos: `SQL`, `HTML`, `API`, `HTTP`, `JWT`, `REST`, `CSS`
+
+### Archivos Específicos del Proyecto
+- Los nombres de archivo ya definidos deben mantenerse consistentes
+- Para nuevos archivos: usar **minúsculas** y **guiones** para separar palabras
+- **Nunca** usar ALL_CAPS para nombres de archivos
+- **Evitar** espacios en los nombres de archivo (usar guiones `-` en su lugar)
+
+### Checklist al Crear un Nuevo Archivo
+- [ ] Nombre en minúsculas con guiones (ej: `nuevo-archivo.md`)
+- [ ] Títulos de sección con capitalización title case si aplica
+- [ ] Sin espacios en el nombre
+- [ ] Sin ALL_CAPS innecesarios
+- [ ] Documentado en esta sección si es un tipo de archivo nuevo
+
 ## 💻 JavaScript / TypeScript (Angular)
 
 ### Responsabilidades
