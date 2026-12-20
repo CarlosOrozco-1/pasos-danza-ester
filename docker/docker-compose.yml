@@ -8,22 +8,22 @@ services:
     build:
       context: ./backend
       dockerfile: ../docker/Dockerfile
-    # Usar la misma imagen para build y run (simplificado)
-    # En producción, se buildaría separately
+    # Puerto del API REST
+    ports:
+      - "3000:3000"
+    # Volúmenes para desarrollo (sincronizar código fuente)
     volumes:
-      - ./backend:/app/backend  # Sincronizar código fuente para desarrollo
-      - ./logs:/app/logs        # Persistir logs
+      - ./backend:/app/backend:cached
+      - ./logs:/app/logs:cached
     environment:
       - NODE_ENV=development
       - DATABASE_PATH=/app/backend/sqlite.db
-    ports:
-      - "3000:3000"  # API REST
-      - "80:80"      # Servir Angular estático (opcional en dev)
     restart: unless-stopped
 
   # Servicio Nginx para servir Angular en producción (opcional)
   nginx:
     image: nginx:alpine
+    # Volumen con el build de Angular
     volumes:
       - ./frontend/angular/dist:/usr/share/nginx/html:ro
     ports:
@@ -33,7 +33,8 @@ services:
     restart: unless-stopped
 
 # Notas de despliegue:
-# 1. Para desarrollo: `docker-compose up --build`
-# 2. Para producción: `docker-compose -f docker-compose.prod.yml up --build`
-# 3. La base de datos SQLite persiste en ./backend/sqlite.db
-# 4. Los logs persisten en ./logs/
+# 1. Para levantar todos los servicios: docker-compose up --build
+# 2. Para detener: docker-compose down
+# 3. Para ver logs: docker-compose logs -f
+# 4. La base de datos SQLite persiste en ./backend/sqlite.db
+# 5. Los logs persisten en ./logs/
