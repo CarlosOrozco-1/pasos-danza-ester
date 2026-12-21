@@ -2,6 +2,8 @@
   position: relative;
   min-height: 100vh;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .orb {
@@ -51,77 +53,16 @@
   }
 }
 
-.barra {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(100deg, var(--wine-dark), var(--wine) 55%, var(--plum));
-  color: #fff;
-  box-shadow: 0 8px 30px rgba(116, 51, 67, 0.25);
-  padding: 0 clamp(1rem, 4vw, 3rem);
-}
-
-.marca {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: #fff;
-  text-decoration: none;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
-}
-
-.marca-simbolo {
-  color: var(--rose);
-  font-size: 1.5rem;
-  animation: girar 8s linear infinite;
-}
-
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.espaciador {
-  flex: 1 1 auto;
-}
-
-.navegacion {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-}
-
-.navegacion a,
-.navegacion button {
-  color: #fff !important;
-}
-
 .contenido {
   position: relative;
   z-index: 1;
-  max-width: 1180px;
+  width: min(1180px, 100%);
   margin: 0 auto;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem;
+  flex: 1 0 auto;
 }
 
-.pie {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  color: var(--wine-dark);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  border-top: 1px solid rgba(169, 79, 99, 0.15);
-  background: rgba(255, 255, 255, 0.4);
-}
-
-@media (max-width: 860px) {
-  .navegacion {
-    gap: 0;
-  }
+app-footer {
+  margin-top: auto;
+  width: 100%;
 }
