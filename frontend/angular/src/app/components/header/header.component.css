@@ -4,7 +4,14 @@
   background: linear-gradient(100deg, var(--wine-dark), var(--wine) 55%, var(--plum));
   color: #fff;
   box-shadow: 0 8px 30px rgba(116, 51, 67, 0.25);
-  padding: 0 clamp(1rem, 4vw, 3rem);
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  height: auto;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  white-space: normal;
 }
 
 .marca {
@@ -15,6 +22,11 @@
   text-decoration: none;
   font-size: 1.15rem;
   letter-spacing: 0.02em;
+  min-width: 0;
+}
+
+.marca span:last-child {
+  overflow-wrap: anywhere;
 }
 
 .marca-simbolo {
@@ -38,6 +50,7 @@
   align-items: center;
   gap: 0.35rem;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .navegacion a,
@@ -46,7 +59,22 @@
 }
 
 @media (max-width: 860px) {
+  .barra {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .espaciador {
+    display: none;
+  }
+
+  .marca,
   .navegacion {
-    gap: 0;
+    width: 100%;
+  }
+
+  .navegacion {
+    justify-content: flex-start;
+    gap: 0.25rem 0.5rem;
   }
 }
