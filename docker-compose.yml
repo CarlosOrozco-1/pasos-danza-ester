@@ -1,6 +1,9 @@
-# ==================== Docker Compose (ejecutar desde la raíz del proyecto) ====================
+# ==================== Docker Compose producción (ejecutar desde la raíz del proyecto) ====================
+name: danzaester
+
 services:
   backend:
+    container_name: danzaester-backend
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -9,24 +12,30 @@ services:
       NODE_ENV: production
       PORT: 3000
       DATABASE_PATH: /data/sqlite.db
-      ADMIN_USER: ${ADMIN_USER:-admin}
-      ADMIN_PASS: ${ADMIN_PASS:-pasos2026}
+      ADMIN_USER: ${ADMIN_USER:?Define ADMIN_USER en .env}
+      ADMIN_PASS: ${ADMIN_PASS:?Define ADMIN_PASS en .env}
     volumes:
       - pasos_data:/data
-    ports:
-      - "3000:3000"
+    networks:
+      - default
     restart: unless-stopped
 
   frontend:
+    container_name: danzaester-frontend
     build:
       context: .
       dockerfile: docker/Dockerfile
       target: frontend
-    ports:
-      - "${FRONTEND_PORT:-8080}:80"
     depends_on:
       - backend
+    networks:
+      - default
+      - caddy-net
     restart: unless-stopped
 
 volumes:
   pasos_data:
+
+networks:
+  caddy-net:
+    external: true
